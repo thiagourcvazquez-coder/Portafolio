@@ -1,30 +1,26 @@
-import { PERFIL, CV_URL } from '@/lib/data'
-import HeroVisual from './HeroVisual'
+import { CV_URL } from '@/lib/data'
 
 export default function Hero() {
   return (
     <section id="inicio" className="hero">
-      <div className="hero-3d" aria-hidden>
-        <HeroVisual />
+      <div className="hero-foto">
+        <img src="/thiago.jpeg" alt="Thiago Vázquez" width={254} height={254} />
+        <span className="nota">ese soy yo</span>
       </div>
-      <div className="hero-copy">
-        <p className="eyebrow">
-          <i className="live" /> {PERFIL.rol} · {PERFIL.ciudad}
+      <div>
+        <h1>Hola, soy Thiago.</h1>
+        <p className="hero-texto">
+          Programo en Salta. Hago páginas y sistemas para negocios que necesitan que algo
+          <span className="marca"> funcione de verdad</span>: que reserve, que cobre, o que
+          se pueda manejar sin depender de nadie.
         </p>
-        <h1>
-          Sitios web que
-          <br />
-          <em>trabajan</em> por vos.
-        </h1>
-        <p className="hero-sub">{PERFIL.bajada}</p>
-        <div className="hero-cta">
-          <a href="#proyectos" className="btn">Ver proyectos</a>
-          <a href={CV_URL} download className="btn btn-ghost">Descargar CV</a>
-        </div>
-      </div>
-      <div className="hero-foot">
-        <span>{PERFIL.marca}</span>
-        <span>Scroll ↓</span>
+        <p className="hero-texto">
+          Antes estuve en Campy, desarrollando software para sitios remotos.
+        </p>
+        <p className="hero-links">
+          <a href="#trabajos">Mirá lo que hice</a>
+          <a href={CV_URL} download>Bajar mi CV</a>
+        </p>
       </div>
     </section>
   )
