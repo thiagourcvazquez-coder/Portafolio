@@ -1,15 +1,23 @@
-import { CV_URL } from '@/lib/data'
+import { PERFIL, CONTACTO, CV_URL } from '@/lib/data'
 
 export default function Nav() {
   return (
     <header className="nav">
-      <a href="#inicio" className="nav-nombre">Thiago Vázquez</a>
-      <nav>
-        <a href="#trabajos">Trabajos</a>
-        <a href="#sobre-mi">Sobre mí</a>
+      <a href="#inicio" className="nav-logo">
+        <span className="nav-dot" />
+        {PERFIL.nombre}
+      </a>
+      <nav className="nav-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
         <a href="#contacto">Contacto</a>
-        <a href={CV_URL} download>CV</a>
       </nav>
+      <a href={CV_URL} download className="btn btn-ghost btn-sm nav-cv">
+        Descargar CV
+      </a>
+      <a href={CONTACTO.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
+        Hablemos
+      </a>
     </header>
   )
 }

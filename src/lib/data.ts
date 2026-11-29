@@ -1,84 +1,100 @@
+export const PERFIL = {
+  nombre: 'Thiago Vázquez',
+  rol: 'Desarrollador web full stack',
+  marca: 'TM Soluciones Digitales',
+  ciudad: 'Salta, Argentina',
+  bajada:
+    'Diseño y desarrollo sitios y sistemas que reservan, cobran y se administran solos. De la idea al deploy, con Next.js, React y Supabase.',
+}
+
 export const CV_URL = '/CV_ThiagoVazquez.pdf'
 
 export const CONTACTO = {
-  email: 'thiagovazquezalm@gmail.com',
   whatsapp: 'https://wa.me/5493875875001?text=Hola%20Thiago%2C%20vi%20tu%20portafolio%20y%20quiero%20consultarte%20por%20un%20proyecto.',
+  email: 'mailto:thiagovazquezalm@gmail.com',
   instagram: 'https://instagram.com/tmsolucionesdigitales',
   linkedin: 'https://www.linkedin.com/in/thiago-vazquez-09a749351',
-  github: 'https://github.com/thiagourcvazquez-coder',
 }
 
 export type Proyecto = {
+  id: string
   nombre: string
+  tipo: string
   anio: string
-  texto: string
-  stack: string
-  captura: string
-  url: string
+  resumen: string
+  puntos: string[]
+  stack: string[]
+  captura: string | null
+  logo: string
+  url: string | null
+  color: string
 }
 
 export const PROYECTOS: Proyecto[] = [
   {
+    id: 'estudio-penal',
     nombre: 'Vazquez Estudio Penal',
+    tipo: 'Sitio institucional + backoffice',
     anio: '2026',
-    texto:
-      'El sitio de un estudio jurídico de Salta. Los clientes dejan su consulta y al estudio le llega un mail; las novedades las publican ellos mismos desde un panel, sin pasar por mí.',
-    stack: 'Next.js · Tailwind · Supabase',
+    resumen:
+      'Presencia web para un estudio jurídico penal de Salta: landing con SEO local, formulario de consultas y un panel para publicar novedades.',
+    puntos: [
+      'Formulario de consultas: se guarda en la base y avisa por mail al instante.',
+      'Backoffice protegido: ABM de novedades con imágenes y bandeja de consultas.',
+      'SEO técnico con datos estructurados (schema.org LegalService).',
+    ],
+    stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'Supabase', 'Nodemailer', 'Vercel'],
     captura: '/proyectos/estudio.png',
+    logo: '/proyectos/estudio-logo.webp',
     url: 'https://vazquezestudiopenal.com.ar',
+    color: '#c1272d',
   },
   {
+    id: 'don-valdez',
     nombre: 'Don Valdez Barber Studio',
+    tipo: 'Turnero online + pagos',
     anio: '2026',
-    texto:
-      'Turnero para una barbería. Elegís servicio y horario, pagás la seña con Mercado Pago y el turno queda confirmado solo. El dueño ve y maneja todo desde un panel.',
-    stack: 'Next.js · Supabase · Mercado Pago',
+    resumen:
+      'Sistema de reservas para una barbería: el cliente elige servicio y horario, paga la seña online y el turno queda confirmado solo.',
+    puntos: [
+      'Turnero con disponibilidad por horario y servicio.',
+      'Seña con Mercado Pago Checkout Pro y confirmación por webhook.',
+      'Comentarios de clientes y panel de administración para el dueño.',
+    ],
+    stack: ['Next.js 16', 'React 19', 'Supabase', 'Mercado Pago', 'Tailwind 4', 'zod'],
     captura: '/proyectos/donvaldez.png',
+    logo: '/proyectos/donvaldez-logo.png',
     url: 'https://don-valdez.vercel.app',
+    color: '#1f4a37',
   },
   {
+    id: 'punto-norte',
     nombre: 'Punto Norte',
+    tipo: 'Plataforma para colectivo musical',
     anio: '2026',
-    texto:
-      'Sitio y sistema para un colectivo de productores y artistas de la escena urbana. Tiene API propia, venta de entradas con Mercado Pago y un panel aparte para administrar.',
-    stack: 'Next.js · Fastify · Prisma · Supabase',
+    resumen:
+      'Plataforma para un colectivo de productores y artistas de la escena urbana: producción, beats, mezcla y mastering, con backend propio.',
+    puntos: [
+      'Frontend en Next.js con componentes shadcn/ui.',
+      'API propia en Fastify + Prisma con integración de Mercado Pago y Spotify.',
+      'Backoffice separado en React + Vite para la gestión interna.',
+    ],
+    stack: ['Next.js', 'React', 'Fastify', 'Prisma', 'Supabase', 'Mercado Pago', 'Vite'],
     captura: '/proyectos/puntonorte.png',
+    logo: '/proyectos/puntonorte-logo.png',
     url: 'https://punto-norte-frontend.vercel.app',
+    color: '#7c5cff',
   },
 ]
 
-export const EXPERIMENTOS = [
-  {
-    nombre: 'Analizador de expedientes',
-    texto:
-      'Un chat para que un abogado le pregunte a un expediente en PDF, incluso escaneado, y reciba la respuesta con el documento y la página de donde sale. Si no encuentra nada, lo dice.',
-    stack: 'Next.js · Supabase con pgvector · Gemini',
-  },
-  {
-    nombre: 'Trazano',
-    texto:
-      'Hackathon Monad Metropolis. Trazabilidad del tabaco salteño sobre blockchain: cada entrega queda firmada por las dos partes y un monitor marca cuando los números no cierran.',
-    stack: 'Solidity · Hardhat · Node.js · Next.js',
-  },
+export const SERVICIOS = [
+  { n: '01', t: 'Sitios institucionales', d: 'Landing rápidas, responsive y pensadas para posicionar en Google y convertir consultas.' },
+  { n: '02', t: 'Reservas y pagos', d: 'Turneros y tiendas con Mercado Pago, webhooks y confirmación automática.' },
+  { n: '03', t: 'Paneles de administración', d: 'Backoffice con login para que el cliente cargue y gestione su contenido sin depender de nadie.' },
+  { n: '04', t: 'Sistemas a medida', d: 'APIs, bases de datos y automatizaciones para ordenar procesos que hoy se hacen a mano.' },
 ]
 
-export const QUE_HAGO = [
-  'Sitios para negocios, que se vean bien en el celular y que Google encuentre.',
-  'Reservas y cobros con Mercado Pago, que se confirmen solos.',
-  'Paneles para que cargues y cambies tu contenido sin llamarme.',
-  'Sistemas a medida, si hoy lo hacés en planillas o a mano.',
+export const STACK = [
+  'Next.js', 'React', 'TypeScript', 'Node.js', 'Supabase', 'PostgreSQL', 'Mercado Pago',
+  'Tailwind', 'Three.js', 'Prisma', 'Fastify', 'Vercel',
 ]
-
-export const SOBRE_MI = [
-  'Soy de Salta. Me recibí de Técnico Universitario en Programación en Teclab en julio de 2026 y ahora curso la Licenciatura en Seguridad Informática.',
-  'Empecé haciendo sitios para gente conocida: un estudio jurídico, una barbería, un grupo de música. Cada uno me enseñó algo distinto, sobre todo a escuchar qué necesita la persona antes de escribir una línea de código.',
-]
-
-export const ANTES = {
-  empresa: 'Campy',
-  detalle: 'Upgrade Stack',
-  rol: 'Desarrollador full stack',
-  texto:
-    'Campy es una plataforma de inteligencia operativa para sitios remotos. Fui parte del equipo de desarrollo y trabajé en el producto completo: pantallas, servidor y datos.',
-  url: 'https://www.linkedin.com/company/campyapp/',
-}

@@ -1,28 +1,32 @@
-import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Mono, Caveat } from 'next/font/google'
-import './globals.css'
+import type { Metadata } from "next";
+import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import "./globals.css";
 
-const sans = IBM_Plex_Sans({ variable: '--font-sans', weight: ['400', '500', '600'], subsets: ['latin'] })
-const mono = IBM_Plex_Mono({ variable: '--font-mono', weight: ['400', '500'], subsets: ['latin'] })
-const mano = Caveat({ variable: '--font-mano', weight: '600', subsets: ['latin'] })
+const grotesk = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://portafolio-thiago-vazquez.vercel.app'),
-  title: 'Thiago Vázquez · Programador en Salta',
+  metadataBase: new URL("https://portafolio-thiago-vazquez.vercel.app"),
+  title: "Thiago Vázquez · Desarrollador web full stack",
   description:
-    'Soy Thiago, desarrollador full stack de Salta. Hago sitios, turneros y sistemas a medida para negocios. Antes estuve en Campy.',
+    "Portafolio de Thiago Vázquez — TM Soluciones Digitales. Sitios, tiendas, turneros y sistemas a medida con Next.js, React y Supabase. Salta, Argentina.",
   openGraph: {
-    title: 'Thiago Vázquez · Programador en Salta',
-    description: 'Sitios y sistemas a medida para negocios de Salta y de todo el país.',
-    locale: 'es_AR',
-    type: 'website',
+    title: "Thiago Vázquez · Desarrollador web full stack",
+    description: "Sitios y sistemas que reservan, cobran y se administran solos.",
+    locale: "es_AR",
+    type: "website",
   },
-}
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${sans.variable} ${mono.variable} ${mano.variable}`}>
+    <html lang="es" className={`${grotesk.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
-  )
+  );
 }
