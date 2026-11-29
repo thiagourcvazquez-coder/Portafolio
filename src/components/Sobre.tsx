@@ -6,7 +6,7 @@ export default function Sobre() {
     <section id="sobre" className="seccion">
       <Reveal className="sobre">
         <div className="sobre-foto">
-          <img src="/thiago.jpeg" alt="Thiago Vázquez" width={220} height={220} loading="lazy" />
+          <img src="/thiago.jpeg" alt="Thiago Vazquez" width={220} height={220} loading="lazy" />
         </div>
         <div className="sobre-txt">
           <p className="eyebrow">Quién está detrás</p>

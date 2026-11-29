@@ -12,11 +12,11 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portafolio-thiago-vazquez.vercel.app"),
-  title: "Thiago Vázquez · Desarrollador web full stack",
+  title: "Thiago Vazquez · Desarrollador web full stack",
   description:
-    "Portafolio de Thiago Vázquez — TM Soluciones Digitales. Sitios, tiendas, turneros y sistemas a medida con Next.js, React y Supabase. Salta, Argentina.",
+    "Portafolio de Thiago Vazquez — TM Soluciones Digitales. Sitios, tiendas, turneros y sistemas a medida con Next.js, React y Supabase. Salta, Argentina.",
   openGraph: {
-    title: "Thiago Vázquez · Desarrollador web full stack",
+    title: "Thiago Vazquez · Desarrollador web full stack",
     description: "Sitios y sistemas que reservan, cobran y se administran solos.",
     locale: "es_AR",
     type: "website",

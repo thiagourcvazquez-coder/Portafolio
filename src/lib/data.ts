@@ -1,5 +1,5 @@
 export const PERFIL = {
-  nombre: 'Thiago Vázquez',
+  nombre: 'Thiago Vazquez',
   rol: 'Desarrollador web full stack',
   marca: 'TM Soluciones Digitales',
   ciudad: 'Salta, Argentina',
