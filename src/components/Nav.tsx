@@ -9,6 +9,7 @@ export default function Nav() {
       </a>
       <nav className="nav-links">
         <a href="#proyectos">Proyectos</a>
+        <a href="#sobre">Sobre mí</a>
         <a href="#servicios">Servicios</a>
         <a href="#contacto">Contacto</a>
       </nav>
