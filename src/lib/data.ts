@@ -3,8 +3,7 @@ export const PERFIL = {
   rol: 'Desarrollador web full stack',
   marca: 'TM Soluciones Digitales',
   ciudad: 'Salta, Argentina',
-  bajada:
-    'Diseño y desarrollo sitios y sistemas que reservan, cobran y se administran solos. De la idea al deploy, con Next.js, React y Supabase.',
+  bajada: 'Diseño y desarrollo sitios y sistemas que reservan, cobran y se administran solos.',
 }
 
 export const CV_URL = '/CV_ThiagoVazquez.pdf'
@@ -88,10 +87,10 @@ export const PROYECTOS: Proyecto[] = [
 ]
 
 export const SERVICIOS = [
-  { n: '01', t: 'Sitios institucionales', d: 'Landing rápidas, responsive y pensadas para posicionar en Google y convertir consultas.' },
-  { n: '02', t: 'Reservas y pagos', d: 'Turneros y tiendas con Mercado Pago, webhooks y confirmación automática.' },
-  { n: '03', t: 'Paneles de administración', d: 'Backoffice con login para que el cliente cargue y gestione su contenido sin depender de nadie.' },
-  { n: '04', t: 'Sistemas a medida', d: 'APIs, bases de datos y automatizaciones para ordenar procesos que hoy se hacen a mano.' },
+  { t: 'Sitios institucionales', d: 'Landing rápidas, responsive y pensadas para posicionar en Google y convertir consultas.' },
+  { t: 'Reservas y pagos', d: 'Turneros y tiendas con Mercado Pago, webhooks y confirmación automática.' },
+  { t: 'Paneles de administración', d: 'Backoffice con login para que el cliente cargue y gestione su contenido sin depender de nadie.' },
+  { t: 'Sistemas a medida', d: 'APIs, bases de datos y automatizaciones para ordenar procesos que hoy se hacen a mano.' },
 ]
 
 export const STACK = [

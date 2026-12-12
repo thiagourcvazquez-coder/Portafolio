@@ -8,23 +8,18 @@ export default function Hero() {
         <HeroVisual />
       </div>
       <div className="hero-copy">
-        <p className="eyebrow">
-          <i className="live" /> {PERFIL.rol} · {PERFIL.ciudad}
-        </p>
         <h1>
           Sitios web que
           <br />
-          <em>trabajan</em> por vos.
+          trabajan por vos.
         </h1>
-        <p className="hero-sub">{PERFIL.bajada}</p>
-        <div className="hero-cta">
+        <p className="hero-sub">
+          Soy {PERFIL.nombre}, {PERFIL.rol.toLowerCase()} en Salta. {PERFIL.bajada}
+        </p>
+        <div className="cta">
           <a href="#proyectos" className="btn">Ver proyectos</a>
           <a href={CV_URL} download className="btn btn-ghost">Descargar CV</a>
         </div>
-      </div>
-      <div className="hero-foot">
-        <span>{PERFIL.marca}</span>
-        <span>Scroll ↓</span>
       </div>
     </section>
   )

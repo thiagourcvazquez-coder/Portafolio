@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const grotesk = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portafolio-thiago-vazquez.vercel.app"),
@@ -25,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${grotesk.variable} ${serif.variable}`}>
+    <html lang="es" className={grotesk.variable}>
       <body>{children}</body>
     </html>
   );

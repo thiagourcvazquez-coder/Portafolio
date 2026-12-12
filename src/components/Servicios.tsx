@@ -3,27 +3,27 @@ import Reveal from './Reveal'
 
 export default function Servicios() {
   return (
-    <section id="servicios" className="seccion">
-      <Reveal>
-        <p className="eyebrow">Qué hago</p>
-        <h2>De la idea <em>al deploy</em></h2>
-      </Reveal>
-      <div className="servicios">
-        {SERVICIOS.map((s, i) => (
-          <Reveal key={s.n} delay={i * 70} className="servicio">
-            <span className="s-n">{s.n}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </Reveal>
-        ))}
-      </div>
-      <div className="marquee" aria-label="Tecnologías">
-        <div className="marquee-track">
-          {[...STACK, ...STACK].map((t, i) => (
-            <span key={i}>{t}<b>✦</b></span>
+    <>
+      <section id="servicios" className="seccion servicios">
+        <Reveal className="servicios-head">
+          <h2>Servicios</h2>
+          <p>De la idea al deploy, con Next.js, React y Supabase.</p>
+        </Reveal>
+        <div className="servicios-lista">
+          {SERVICIOS.map(s => (
+            <Reveal key={s.t} className="servicio">
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </Reveal>
           ))}
         </div>
+      </section>
+      <div className="marquee">
+        <ul className="marquee-track" aria-label="Tecnologías">
+          {STACK.map(t => <li key={t}><span>{t}</span></li>)}
+          {STACK.map(t => <li key={`${t}-2`} aria-hidden><span>{t}</span></li>)}
+        </ul>
       </div>
-    </section>
+    </>
   )
 }

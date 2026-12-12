@@ -7,7 +7,7 @@ export default function Nav() {
         <span className="nav-dot" />
         {PERFIL.nombre}
       </a>
-      <nav className="nav-links">
+      <nav className="nav-links" aria-label="Secciones">
         <a href="#proyectos">Proyectos</a>
         <a href="#sobre">Sobre mí</a>
         <a href="#servicios">Servicios</a>

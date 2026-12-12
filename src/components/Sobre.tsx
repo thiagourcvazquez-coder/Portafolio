@@ -5,12 +5,11 @@ export default function Sobre() {
   return (
     <section id="sobre" className="seccion">
       <Reveal className="sobre">
-        <div className="sobre-foto">
-          <img src="/thiago.jpeg" alt="Thiago Vazquez" width={220} height={220} loading="lazy" />
+        <div className="sobre-top">
+          <img className="sobre-foto" src="/thiago.jpeg" alt="Thiago Vazquez" width={168} height={168} loading="lazy" />
+          <h2>Hola, soy Thiago</h2>
         </div>
         <div className="sobre-txt">
-          <p className="eyebrow">Quién está detrás</p>
-          <h2>Hola, soy <em>Thiago</em></h2>
           <p>
             Soy de {PERFIL.ciudad} y armo sitios y sistemas para negocios reales: desde la landing de un estudio jurídico
             hasta el turnero de una barbería que cobra la seña solo.
@@ -20,7 +19,6 @@ export default function Sobre() {
             {PERFIL.marca}. Me gusta hablar directo con quien tiene el negocio, entender cómo trabaja y entregar algo que
             pueda usar desde el primer día.
           </p>
-          <p className="sobre-firma">— Thiago</p>
         </div>
       </Reveal>
     </section>
