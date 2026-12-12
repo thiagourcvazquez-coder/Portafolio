@@ -1,17 +1,16 @@
-import { CONTACTO, PERFIL, CV_URL } from '@/lib/data'
+import { CONTACTO, CV_URL, TEXTOS, whatsapp, type Lang } from '@/lib/data'
 import Reveal from './Reveal'
 
-export default function Contacto() {
+export default function Contacto({ lang }: { lang: Lang }) {
+  const t = TEXTOS[lang]
   return (
     <section id="contacto" className="seccion contacto">
       <Reveal>
-        <h2>¿Tenés un proyecto en mente?</h2>
-        <p className="contacto-sub">
-          Contame qué necesitás y te respondo con una propuesta. Trabajo con clientes de {PERFIL.ciudad} y de todo el país.
-        </p>
+        <h2>{t.contacto.titulo}</h2>
+        <p className="contacto-sub">{t.contacto.sub}</p>
         <div className="cta">
-          <a href={CONTACTO.whatsapp} target="_blank" rel="noopener noreferrer" className="btn">Escribime por WhatsApp</a>
-          <a href={CV_URL} download className="btn btn-ghost">Descargar CV</a>
+          <a href={whatsapp(t.contacto.mensaje)} target="_blank" rel="noopener noreferrer" className="btn">{t.contacto.whatsapp}</a>
+          <a href={CV_URL} download className="btn btn-ghost">{t.nav.cv}</a>
         </div>
         <ul className="contacto-links">
           <li><a href={CONTACTO.email}>thiagovazquezalm@gmail.com</a></li>

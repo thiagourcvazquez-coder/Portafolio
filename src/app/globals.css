@@ -39,6 +39,8 @@ img { display: block; max-width: 100%; }
 .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 32px; font-size: 16px; color: var(--gris); }
 .nav-links a { transition: color 150ms ease; }
 .nav-links a:hover { color: var(--txt); }
+.nav-lang { padding: 10px 8px; font-size: 16px; font-weight: 700; color: var(--gris); transition: color 150ms ease; }
+.nav-lang:hover { color: var(--txt); }
 
 /* ---------- Botones ---------- */
 .btn {

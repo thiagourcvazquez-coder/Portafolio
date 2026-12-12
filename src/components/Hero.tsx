@@ -1,7 +1,8 @@
-import { PERFIL, CV_URL } from '@/lib/data'
+import { CV_URL, TEXTOS, type Lang } from '@/lib/data'
 import HeroVisual from './HeroVisual'
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const t = TEXTOS[lang]
   return (
     <section id="inicio" className="hero">
       <div className="hero-3d" aria-hidden>
@@ -9,16 +10,14 @@ export default function Hero() {
       </div>
       <div className="hero-copy">
         <h1>
-          Sitios web que
+          {t.hero.titulo[0]}
           <br />
-          trabajan por vos.
+          {t.hero.titulo[1]}
         </h1>
-        <p className="hero-sub">
-          Soy {PERFIL.nombre}, {PERFIL.rol.toLowerCase()} en Salta. {PERFIL.bajada}
-        </p>
+        <p className="hero-sub">{t.hero.sub}</p>
         <div className="cta">
-          <a href="#proyectos" className="btn">Ver proyectos</a>
-          <a href={CV_URL} download className="btn btn-ghost">Descargar CV</a>
+          <a href="#proyectos" className="btn">{t.hero.verProyectos}</a>
+          <a href={CV_URL} download className="btn btn-ghost">{t.nav.cv}</a>
         </div>
       </div>
     </section>
