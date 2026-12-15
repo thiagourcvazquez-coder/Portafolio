@@ -10,13 +10,13 @@ const FINO = '(hover: hover) and (pointer: fine)'
 const QUIETO = '(prefers-reduced-motion: reduce)'
 const tope = (v: number) => Math.max(-1, Math.min(1, v))
 
-type Props = { capturas: string[]; etiqueta: string; siguiente: string }
+type Props = { capturas: string[]; mobiles: string[]; etiqueta: string; siguiente: string }
 
 /**
  * Columna del 3D en el hero. Mientras three.js baja (se pide cuando el navegador está libre) se ve la
  * captura en un marco simple; si no hay WebGL, se queda eso. El 3D vive en su columna: nunca detrás del texto.
  */
-export default function HeroVisual({ capturas, etiqueta, siguiente }: Props) {
+export default function HeroVisual({ capturas, mobiles, etiqueta, siguiente }: Props) {
   const caja = useRef<HTMLDivElement>(null)
   const estado = useRef<Estado>({ px: 0, py: 0, scroll: 0 })
   const [montar, setMontar] = useState(false)
@@ -76,7 +76,7 @@ export default function HeroVisual({ capturas, etiqueta, siguiente }: Props) {
       </div>
       {montar && (
         <div className="escena-canvas" aria-hidden>
-          <Escena capturas={capturas} indice={indice} onPantalla={pasar} estado={estado} quieto={quieto} activo={activo} onListo={onListo} />
+          <Escena capturas={capturas} mobiles={mobiles} indice={indice} onPantalla={pasar} estado={estado} quieto={quieto} activo={activo} onListo={onListo} />
         </div>
       )}
       <button type="button" className="escena-pasar" onClick={pasar}>

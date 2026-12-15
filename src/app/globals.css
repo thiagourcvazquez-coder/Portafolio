@@ -114,7 +114,7 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) { .idioma a:not(.on):hover { color: var(--ink); } }
 
 /* ---------- hero ---------- */
-.hero { padding-top: calc(var(--barra) + clamp(32px, 6vh, 72px)); padding-bottom: clamp(48px, 8vh, 96px); }
+.hero { overflow-x: clip; padding-top: calc(var(--barra) + clamp(32px, 6vh, 72px)); padding-bottom: clamp(48px, 8vh, 96px); }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px);
   align-items: center; min-height: calc(100svh - var(--barra) - clamp(80px, 14vh, 168px));
@@ -141,7 +141,7 @@ button { font: inherit; color: inherit; }
 .hora { font-variant-numeric: tabular-nums; }
 
 /* la escena 3D: su propia columna, con la captura de póster hasta que carga */
-.escena { position: relative; aspect-ratio: 6 / 5; width: 100%; max-height: 72svh; justify-self: center; }
+.escena { position: relative; aspect-ratio: 6 / 5; width: 100%; max-height: 76svh; justify-self: center; }
 .escena-poster {
   position: absolute; inset: 14% 12% 22%; display: grid; place-items: center;
   transition: opacity 0.6s var(--ease);
@@ -150,7 +150,16 @@ button { font: inherit; color: inherit; }
   width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px;
   border: 8px solid #0d0f10; box-shadow: 0 30px 50px -30px rgb(20 24 25 / 0.45);
 }
-.escena-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s var(--ease); touch-action: pan-y; }
+/*
+ * El canvas es más grande que la columna: sube, baja y se va hacia la derecha hasta casi el borde de la
+ * ventana (nunca hacia el texto). Así el celular y las piezas entran enteros; la cámara se ajusta sola al recuadro.
+ * --sobra: lo que hay entre la columna y el borde de la ventana, menos el ancho de una barra de scroll.
+ */
+.escena-canvas {
+  --sobra: calc((100vw - min(100vw, var(--wrap) + var(--gutter) * 2)) / 2 + var(--gutter) - 20px);
+  position: absolute; top: -10%; bottom: -10%; left: 0; right: calc(-1 * clamp(0px, var(--sobra), 22%));
+  opacity: 0; transition: opacity 0.8s var(--ease); touch-action: pan-y;
+}
 .escena.lista .escena-canvas { opacity: 1; }
 .escena.lista .escena-poster { opacity: 0; }
 .escena-pasar {
@@ -279,6 +288,7 @@ button { font: inherit; color: inherit; }
   .barra-der { margin-left: auto; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 20px; }
   .escena { aspect-ratio: 1 / 0.9; max-height: none; max-width: 620px; }
+  .escena-canvas { top: -4%; bottom: -4%; right: 0; }
   .car-pie { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .car-info { min-height: 0; }
   .sobre-grid, .servicios-lista, .contacto-grid { grid-template-columns: minmax(0, 1fr); }

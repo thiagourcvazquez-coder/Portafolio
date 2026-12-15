@@ -50,7 +50,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           </dl>
         </div>
 
-        <HeroVisual capturas={PROYECTOS.map(p => p.captura)} etiqueta={t.hero.escena} siguiente={t.trabajos.siguiente} />
+        <HeroVisual capturas={PROYECTOS.map(p => p.captura)} mobiles={PROYECTOS.map(p => p.capturaMobile)} etiqueta={t.hero.escena} siguiente={t.trabajos.siguiente} />
       </div>
     </section>
   )
