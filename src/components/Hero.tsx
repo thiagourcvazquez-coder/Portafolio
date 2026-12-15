@@ -4,63 +4,57 @@ import { Flecha } from './Iconos'
 import Lineas from './Lineas'
 
 /**
- * Hero editorial: nombre enorme en dos líneas que suben con máscara, el rol en peso fino,
- * la foto a la derecha (se revela a color donde pasa el cursor) y una franja de datos al pie.
+ * Hero partido a pantalla completa: a la izquierda el saludo y la frase grande sobre carbón;
+ * a la derecha un panel rojo poncho, a sangre hasta el borde, con la foto y los datos en vivo.
+ * En celular el panel pasa arriba como franja con la foto, y los datos bajan al final.
  */
 export default function Hero({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
-  const [nombre, apellido] = PERFIL.nombre.split(' ')
   return (
     <section id="inicio" className="hero">
-      <div className="wrap hero-grid">
-        <h1 className="hero-nombre">
-          <Lineas como="span" texto={nombre} alCargar />
-          <Lineas como="span" texto={apellido} alCargar demora={90} />
-        </h1>
+      <div className="hero-fondo" aria-hidden />
 
-        <div className="hero-foto" data-revelar>
-          <img className="hero-foto-gris" src="/thiago.jpeg" alt={t.hero.foto} width={254} height={254} fetchPriority="high" />
-          <img className="hero-foto-color" src="/thiago.jpeg" alt="" width={254} height={254} aria-hidden />
+      <div className="hero-txt">
+        <p className="hero-hola">{t.hero.hola}</p>
+        <Lineas como="h1" className="hero-titulo" texto={t.hero.titulo} alCargar demora={120} />
+        <p className="hero-intro">{t.hero.intro}</p>
+        <div className="acciones">
+          <a href="#trabajos" className="btn">
+            {t.hero.verTrabajos}
+            <Flecha dir="abajo" />
+          </a>
+          <a href={CV_URL} download className="link link-fijo">
+            {t.nav.cv}
+            <Flecha dir="abajo" />
+          </a>
         </div>
-
-        <Lineas como="p" className="hero-rol" texto={t.hero.rol} alCargar demora={220} />
-
-        <div className="hero-pie">
-          <p className="hero-intro">{t.hero.intro}</p>
-          <div className="acciones">
-            <a href="#proyectos" className="btn">
-              {t.hero.verProyectos}
-              <Flecha dir="abajo" />
-            </a>
-            <a href={CV_URL} download className="link">
-              {t.nav.cv}
-              <Flecha dir="abajo" />
-            </a>
-          </div>
-        </div>
-
-        <dl className="hero-datos">
-          <div>
-            <dt>{t.hero.base}</dt>
-            <dd>{PERFIL.ciudad}</dd>
-          </div>
-          <div>
-            <dt>{t.hero.hora}</dt>
-            <dd><HoraSalta /></dd>
-          </div>
-          <div>
-            <dt>{t.hero.estudio}</dt>
-            <dd>{PERFIL.marca}</dd>
-          </div>
-          <div>
-            <dt>{t.hero.redes}</dt>
-            <dd className="hero-redes">
-              <a className="link" href={CONTACTO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="link" href={CONTACTO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-            </dd>
-          </div>
-        </dl>
       </div>
+
+      <div className="hero-foto">
+        <img src="/thiago.jpeg" alt={t.hero.foto} width={254} height={254} fetchPriority="high" />
+      </div>
+
+      <dl className="hero-datos">
+        <div>
+          <dt>{t.hero.base}</dt>
+          <dd>{PERFIL.ciudad}</dd>
+        </div>
+        <div>
+          <dt>{t.hero.hora}</dt>
+          <dd><HoraSalta /></dd>
+        </div>
+        <div>
+          <dt>{t.hero.estudio}</dt>
+          <dd>{PERFIL.marca}</dd>
+        </div>
+        <div>
+          <dt>{t.hero.redes}</dt>
+          <dd className="hero-redes">
+            <a className="link link-fijo" href={CONTACTO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a className="link link-fijo" href={CONTACTO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          </dd>
+        </div>
+      </dl>
     </section>
   )
 }

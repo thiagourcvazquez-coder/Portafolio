@@ -1,17 +1,19 @@
 import { TEXTOS, type Lang } from '@/lib/data'
-import Encabezado from './Encabezado'
+import Lineas from './Lineas'
 
-/** Cuatro servicios como índice: número, título y una línea; nada de tarjetas ni íconos. */
+/** Qué armo: cuatro renglones: título grande y una línea. Sin tarjetas ni íconos. */
 export default function Servicios({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
-    <section id="servicios" className="seccion">
+    <section id="servicios" className="servicios claro">
       <div className="wrap">
-        <Encabezado n={3} label={t.labels.servicios} titulo={t.servicios.sub} />
-        <ol className="servicios">
-          {t.servicios.lista.map((s, i) => (
+        <header className="sec-head">
+          <p className="label"><span>03</span>{t.servicios.label}</p>
+          <Lineas como="h2" texto={t.servicios.titulo} />
+        </header>
+        <ol className="servicios-lista">
+          {t.servicios.lista.map(s => (
             <li key={s.t} className="servicio">
-              <span className="servicio-n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
             </li>
