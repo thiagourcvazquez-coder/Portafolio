@@ -1,22 +1,23 @@
 import { STACK, TEXTOS, type Lang } from '@/lib/data'
-import Encabezado from './Encabezado'
 import Lineas from './Lineas'
 
+/** Quién soy, sobre hueso: el título grande a la izquierda, el texto y dos tablas cortas a la derecha. */
 export default function Sobre({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   const [primero, ...resto] = t.sobre.parrafos
   return (
-    <section id="sobre" className="seccion">
-      <div className="wrap">
-        <Encabezado n={2} label={t.labels.sobre} titulo={t.sobre.titulo} />
+    <section id="sobre" className="sobre claro">
+      <div className="wrap sobre-grid">
+        <header className="sobre-head">
+          <p className="label"><span>02</span>{t.sobre.label}</p>
+          <Lineas como="h2" texto={t.sobre.titulo} />
+        </header>
 
-        <div className="sobre">
-          <div className="sobre-txt">
-            <Lineas como="p" className="sobre-lead" texto={primero} />
-            {resto.map(p => <p key={p}>{p}</p>)}
-          </div>
+        <div className="sobre-txt">
+          <p className="sobre-lead">{primero}</p>
+          {resto.map(p => <p key={p}>{p}</p>)}
 
-          <div className="sobre-tablas">
+          <div className="tablas">
             <div className="tabla">
               <h3 className="label">{t.sobre.recorrido}</h3>
               <ol>
@@ -31,7 +32,6 @@ export default function Sobre({ lang }: { lang: Lang }) {
                 ))}
               </ol>
             </div>
-
             <div className="tabla">
               <h3 className="label">{t.sobre.stack}</h3>
               <ul>
