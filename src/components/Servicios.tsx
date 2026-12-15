@@ -2,15 +2,15 @@ import { TEXTOS, type Lang } from '@/lib/data'
 
 const dos = (n: number) => String(n).padStart(2, '0')
 
-/** Qué armo: cuatro renglones. Con puntero fino, la tinta sube desde abajo y el renglón se invierte. */
+/** Qué armo: cuatro bloques en dos columnas, separados solo por líneas finas. */
 export default function Servicios({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
-    <section id="servicios" className="servicios">
+    <section id="servicios" className="seccion servicios">
       <div className="wrap">
         <header className="cabeza">
-          <p className="rotulo"><span>(03)</span>{t.servicios.label}</p>
-          <h2 className="titulo-sec sube">{t.servicios.titulo}</h2>
+          <p className="rotulo">{t.servicios.label}</p>
+          <h2 className="titulo-sec">{t.servicios.titulo}</h2>
         </header>
         <ol className="servicios-lista">
           {t.servicios.lista.map((s, i) => (

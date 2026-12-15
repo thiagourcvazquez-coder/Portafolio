@@ -28,7 +28,7 @@ const es = {
     servicios: 'Qué armo',
     cv: 'Bajar el CV',
     hablemos: 'Escribime',
-    otro: { texto: 'EN', href: '/en', lang: 'en', label: 'Read in English' },
+    idioma: 'Idioma',
   },
   hero: {
     hola: 'Hola, soy Thiago.',
@@ -41,11 +41,18 @@ const es = {
     hora: 'Acá son las',
     estudio: 'Laburo como',
     redes: 'Me encontrás en',
+    escena: 'Una compu y un celular en 3D mostrando mis sitios. Tocá la pantalla para pasar al siguiente.',
   },
   trabajos: {
     label: 'Trabajos',
-    titulo: 'Cuatro sitios que ya están en la calle.',
-    sub: 'Clientes reales, con el sitio andando hoy. Tocá uno y vas directo al caso.',
+    titulo: 'Sitios que ya están en la calle.',
+    sub: 'Clientes reales, con el sitio andando hoy. Arrastralos o usá las flechas: el del centro te cuenta qué resolví.',
+    resolvi: 'Qué resolví',
+    anterior: 'Sitio anterior',
+    siguiente: 'Sitio siguiente',
+    arrastrar: 'Arrastrá',
+    carrusel: 'Carrusel de trabajos',
+    de: 'de',
     hizo: 'Lo que hace',
     con: 'Hecho con',
     verSitio: 'Abrir el sitio',
@@ -96,7 +103,7 @@ const en: typeof es = {
     servicios: 'What I build',
     cv: 'Get my CV',
     hablemos: 'Message me',
-    otro: { texto: 'ES', href: '/', lang: 'es', label: 'Ver en español' },
+    idioma: 'Language',
   },
   hero: {
     hola: "Hi, I'm Thiago.",
@@ -109,11 +116,18 @@ const en: typeof es = {
     hora: 'Time here',
     estudio: 'Working as',
     redes: 'Find me on',
+    escena: 'A 3D laptop and phone showing my sites. Tap the screen to see the next one.',
   },
   trabajos: {
     label: 'Work',
-    titulo: 'Four sites already out in the wild.',
-    sub: 'Real clients, sites running today. Pick one to jump straight to it.',
+    titulo: 'Sites already out in the wild.',
+    sub: 'Real clients, sites running today. Drag them or use the arrows: the one in the middle tells you what I solved.',
+    resolvi: 'What I solved',
+    anterior: 'Previous site',
+    siguiente: 'Next site',
+    arrastrar: 'Drag',
+    carrusel: 'Work carousel',
+    de: 'of',
     hizo: 'What it does',
     con: 'Built with',
     verSitio: 'Open the site',
@@ -172,7 +186,10 @@ export type Proyecto = {
   anio: string
   stack: string[]
   captura: string
-  logo: string
+  /** la misma home a ancho de celular (390x844): va en la pantalla del celular 3D */
+  capturaMobile: string
+  /** logo del cliente, si lo hay (hoy no se muestra) */
+  logo?: string
   url: string
 } & Record<Lang, TextoProyecto>
 
@@ -186,6 +203,7 @@ export const PROYECTOS: Proyecto[] = [
     anio: '2026',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'zod', 'Resend', 'Vercel'],
     captura: '/proyectos/juventud.webp',
+    capturaMobile: '/proyectos/juventud-mobile.webp',
     logo: '/proyectos/juventud-logo.png',
     url: URL_JUVENTUD,
     es: {
@@ -210,11 +228,41 @@ export const PROYECTOS: Proyecto[] = [
     },
   },
   {
+    id: 'norte-aventura',
+    nombre: 'Norte Aventura',
+    anio: '2026',
+    stack: ['React 19', 'Vite', 'TypeScript', 'Tailwind 4', 'Express', 'Supabase', 'Mercado Pago'],
+    captura: '/proyectos/norteaventura.webp',
+    capturaMobile: '/proyectos/norteaventura-mobile.webp',
+    url: 'https://www.norteaventura.com.ar',
+    es: {
+      tipo: 'Agencia de turismo · reservas y panel',
+      resumen:
+        'Excursiones por Salta y Jujuy que se reservan desde el sitio: el cliente elige excursión y fecha, paga con Mercado Pago o sigue por WhatsApp. La agencia maneja cupos, precios y reservas desde su panel.',
+      puntos: [
+        'Reservas guardadas en Supabase, con pago por Mercado Pago o aviso por WhatsApp.',
+        'Panel con calendario de fechas sin cupo, aumentos de precio y estadísticas en Excel y PDF.',
+        'Migración desde WordPress: redirecciones de las URLs viejas y SEO por página.',
+      ],
+    },
+    en: {
+      tipo: 'Travel agency · bookings and panel',
+      resumen:
+        'Tours across Salta and Jujuy booked straight from the site: the client picks a tour and a date, then pays with Mercado Pago or carries on over WhatsApp. The agency handles availability, prices and bookings from its panel.',
+      puntos: [
+        'Bookings stored in Supabase, paid through Mercado Pago or sent over WhatsApp.',
+        'Panel with a calendar for sold-out dates, price increases and stats exported to Excel and PDF.',
+        'Migrated from WordPress: redirects for the old URLs and per-page SEO.',
+      ],
+    },
+  },
+  {
     id: 'estudio-penal',
     nombre: 'Vazquez Estudio Penal',
     anio: '2026',
     stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'Supabase', 'Nodemailer', 'Vercel'],
     captura: '/proyectos/estudio.webp',
+    capturaMobile: '/proyectos/estudio-mobile.webp',
     logo: '/proyectos/estudio-logo.webp',
     url: 'https://vazquezestudiopenal.com.ar',
     es: {
@@ -244,6 +292,7 @@ export const PROYECTOS: Proyecto[] = [
     anio: '2026',
     stack: ['Next.js 16', 'React 19', 'Supabase', 'Mercado Pago', 'Tailwind 4', 'zod'],
     captura: '/proyectos/donvaldez.webp',
+    capturaMobile: '/proyectos/donvaldez-mobile.webp',
     logo: '/proyectos/donvaldez-logo.png',
     url: 'https://don-valdez.vercel.app',
     es: {
@@ -273,6 +322,7 @@ export const PROYECTOS: Proyecto[] = [
     anio: '2026',
     stack: ['Next.js', 'React', 'Fastify', 'Prisma', 'Supabase', 'Mercado Pago', 'Vite'],
     captura: '/proyectos/puntonorte.webp',
+    capturaMobile: '/proyectos/puntonorte-mobile.webp',
     logo: '/proyectos/puntonorte-logo.png',
     url: 'https://punto-norte-frontend.vercel.app',
     es: {
