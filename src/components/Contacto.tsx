@@ -1,5 +1,4 @@
 import { CONTACTO, CV_URL, TEXTOS, whatsapp, type Lang } from '@/lib/data'
-import ContactoVisual from './ContactoVisual'
 import Reveal from './Reveal'
 import TituloMascara from './TituloMascara'
 
@@ -7,9 +6,6 @@ export default function Contacto({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
     <section id="contacto" className="seccion contacto">
-      <div className="contacto-3d" aria-hidden>
-        <ContactoVisual />
-      </div>
       <Reveal className="contacto-copy">
         <TituloMascara>{t.contacto.titulo}</TituloMascara>
         <p className="contacto-sub">{t.contacto.sub}</p>
