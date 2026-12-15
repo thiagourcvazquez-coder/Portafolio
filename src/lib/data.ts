@@ -45,6 +45,7 @@ const es = {
       'Soy de Salta, Argentina y armo sitios y sistemas para negocios reales: desde la landing de un estudio jurídico hasta el turnero de una barbería que cobra la seña solo.',
       'Pasé por Campy, haciendo software para sitios remotos, y hoy trabajo por mi cuenta con TM Soluciones Digitales. Me gusta hablar directo con quien tiene el negocio, entender cómo trabaja y entregar algo que pueda usar desde el primer día.',
     ],
+    datos: ['proyectos en producción', 'tecnologías en mi stack', 'servicios de punta a punta'],
   },
   servicios: {
     titulo: 'Servicios',
@@ -93,6 +94,7 @@ const en: typeof es = {
       "I'm from Salta, Argentina, and I build sites and systems for real businesses: from a law firm's landing page to a barbershop booking system that collects the deposit on its own.",
       'I worked at Campy, building software for remote sites, and today I work independently as TM Soluciones Digitales. I like talking directly with the business owner, understanding how they work and delivering something they can use from day one.',
     ],
+    datos: ['projects in production', 'technologies in my stack', 'end-to-end services'],
   },
   servicios: {
     titulo: 'Services',
@@ -124,7 +126,6 @@ export type Proyecto = {
   captura: string | null
   logo: string
   url: string | null
-  color: string
 } & Record<Lang, TextoProyecto>
 
 export const PROYECTOS: Proyecto[] = [
@@ -136,7 +137,6 @@ export const PROYECTOS: Proyecto[] = [
     captura: '/proyectos/estudio.png',
     logo: '/proyectos/estudio-logo.webp',
     url: 'https://vazquezestudiopenal.com.ar',
-    color: '#c1272d',
     es: {
       tipo: 'Sitio institucional + backoffice',
       resumen:
@@ -166,7 +166,6 @@ export const PROYECTOS: Proyecto[] = [
     captura: '/proyectos/donvaldez.png',
     logo: '/proyectos/donvaldez-logo.png',
     url: 'https://don-valdez.vercel.app',
-    color: '#1f4a37',
     es: {
       tipo: 'Turnero online + pagos',
       resumen:
@@ -196,7 +195,6 @@ export const PROYECTOS: Proyecto[] = [
     captura: '/proyectos/puntonorte.png',
     logo: '/proyectos/puntonorte-logo.png',
     url: 'https://punto-norte-frontend.vercel.app',
-    color: '#7c5cff',
     es: {
       tipo: 'Plataforma para colectivo musical',
       resumen:

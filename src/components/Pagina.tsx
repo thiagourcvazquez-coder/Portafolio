@@ -6,6 +6,7 @@ import Sobre from './Sobre'
 import Servicios from './Servicios'
 import Contacto from './Contacto'
 import Footer from './Footer'
+import Efectos from './Efectos'
 
 export default function Pagina({ lang }: { lang: Lang }) {
   return (
@@ -19,6 +20,7 @@ export default function Pagina({ lang }: { lang: Lang }) {
         <Contacto lang={lang} />
       </main>
       <Footer />
+      <Efectos />
     </>
   )
 }

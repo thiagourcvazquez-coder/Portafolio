@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { grotesk } from "@/lib/fuente";
+import { montserrat } from "@/lib/fuente";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={grotesk.variable}>
+    <html lang="en" className={montserrat.variable}>
       <body>{children}</body>
     </html>
   );
