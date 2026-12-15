@@ -1,4 +1,4 @@
-import { STACK, TEXTOS, type Lang } from '@/lib/data'
+import { TEXTOS, type Lang } from '@/lib/data'
 import Reveal from './Reveal'
 import TituloMascara from './TituloMascara'
 
@@ -35,32 +35,20 @@ const ICONOS = [
 export default function Servicios({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
-    <>
-      <section id="servicios" className="seccion servicios">
-        <Reveal className="servicios-head">
-          <TituloMascara>{t.servicios.titulo}</TituloMascara>
-          <p>{t.servicios.sub}</p>
-        </Reveal>
-        <Reveal className="servicios-grid">
-          {t.servicios.lista.map((s, i) => (
-            <div key={s.t} className="servicio-celda" style={{ ['--i' as string]: i }}>
-              <article className="servicio" data-tilt="8">
-                <span className="servicio-icono" aria-hidden>{ICONOS[i]}</span>
-                <span className="servicio-num" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-                <span className="brillo" aria-hidden />
-              </article>
-            </div>
-          ))}
-        </Reveal>
-      </section>
-      <div className="marquee">
-        <ul className="marquee-track" aria-label={t.proyectos.tecnologias}>
-          {STACK.map(s => <li key={s}><span>{s}</span></li>)}
-          {STACK.map(s => <li key={`${s}-2`} aria-hidden><span>{s}</span></li>)}
-        </ul>
-      </div>
-    </>
+    <section id="servicios" className="seccion servicios">
+      <Reveal className="servicios-head">
+        <TituloMascara>{t.servicios.titulo}</TituloMascara>
+        <p>{t.servicios.sub}</p>
+      </Reveal>
+      <Reveal className="servicios-grid">
+        {t.servicios.lista.map((s, i) => (
+          <article key={s.t} className="servicio" style={{ ['--i' as string]: i }}>
+            <span className="servicio-icono" aria-hidden>{ICONOS[i]}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </Reveal>
+    </section>
   )
 }

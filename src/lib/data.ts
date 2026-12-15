@@ -28,29 +28,26 @@ const es = {
     otro: { texto: 'EN', href: '/en', lang: 'en', label: 'Read in English' },
   },
   hero: {
-    titulo: ['Sitios web que', 'trabajan por vos.'],
-    sub: 'Soy Thiago Vazquez, desarrollador web full stack en Salta. Diseño y desarrollo sitios y sistemas que reservan, cobran y se administran solos.',
+    rol: 'Desarrollador web full stack',
+    intro:
+      'Hola, soy Thiago. Diseño y desarrollo sitios y sistemas para negocios reales: turneros que cobran la seña solos, tiendas con Mercado Pago y paneles para que cada cliente gestione su contenido. Hoy trabajo por mi cuenta con TM Soluciones Digitales.',
     verProyectos: 'Ver proyectos',
-    tocar: 'Tocá la forma',
+    foto: 'Foto de Thiago Vazquez',
   },
-  // las palabras entre *asteriscos* se iluminan con el acento
-  manifiesto:
-    'No hago sitios que solo se vean bien. Los hago para que *reserven turnos,* *cobren señas* y le ahorren horas de trabajo a quien los usa.',
   proyectos: {
     titulo: 'Proyectos en producción',
-    deslizar: 'Seguí bajando',
     verSitio: 'Ver sitio en vivo',
     privado: 'Proyecto privado',
     captura: 'Captura de',
     tecnologias: 'Tecnologías',
   },
   sobre: {
-    titulo: 'Hola, soy Thiago',
+    titulo: 'Sobre mí',
     parrafos: [
       'Soy de Salta, Argentina y armo sitios y sistemas para negocios reales: desde la landing de un estudio jurídico hasta el turnero de una barbería que cobra la seña solo.',
       'Pasé por Campy, haciendo software para sitios remotos, y hoy trabajo por mi cuenta con TM Soluciones Digitales. Me gusta hablar directo con quien tiene el negocio, entender cómo trabaja y entregar algo que pueda usar desde el primer día.',
     ],
-    datos: ['proyectos en producción', 'tecnologías en mi stack', 'servicios de punta a punta'],
+    stack: 'Con qué trabajo',
   },
   servicios: {
     titulo: 'Servicios',
@@ -82,28 +79,26 @@ const en: typeof es = {
     otro: { texto: 'ES', href: '/', lang: 'es', label: 'Ver en español' },
   },
   hero: {
-    titulo: ['Websites that', 'work for you.'],
-    sub: "I'm Thiago Vazquez, a full stack web developer in Salta, Argentina. I design and build sites and systems that take bookings, collect payments and run themselves.",
+    rol: 'Full stack web developer',
+    intro:
+      "Hi, I'm Thiago. I design and build sites and systems for real businesses: booking tools that collect the deposit on their own, online stores with Mercado Pago and dashboards so each client can manage their own content. Today I work independently as TM Soluciones Digitales.",
     verProyectos: 'View projects',
-    tocar: 'Tap the shape',
+    foto: 'Photo of Thiago Vazquez',
   },
-  manifiesto:
-    "I don't build sites that just look good. I build them to *take bookings,* *collect deposits* and save hours of work for the people who use them.",
   proyectos: {
     titulo: 'Projects in production',
-    deslizar: 'Keep scrolling',
     verSitio: 'View live site',
     privado: 'Private project',
     captura: 'Screenshot of',
     tecnologias: 'Technologies',
   },
   sobre: {
-    titulo: "Hi, I'm Thiago",
+    titulo: 'About me',
     parrafos: [
       "I'm from Salta, Argentina, and I build sites and systems for real businesses: from a law firm's landing page to a barbershop booking system that collects the deposit on its own.",
       'I worked at Campy, building software for remote sites, and today I work independently as TM Soluciones Digitales. I like talking directly with the business owner, understanding how they work and delivering something they can use from day one.',
     ],
-    datos: ['projects in production', 'technologies in my stack', 'end-to-end services'],
+    stack: 'What I work with',
   },
   servicios: {
     titulo: 'Services',
