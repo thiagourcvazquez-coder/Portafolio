@@ -12,15 +12,24 @@ export default function Proyectos({ lang }: { lang: Lang }) {
       <div className="proyectos">
         {PROYECTOS.map((p, i) => {
           const tx = p[lang]
-          const img = <img src={p.captura ?? p.logo} alt={`${t.captura} ${p.nombre}`} loading="lazy" />
+          const marco = (
+            <span className="p-marco">
+              <span className="p-barra" aria-hidden>
+                <i /><i /><i />
+                {p.url && <span>{new URL(p.url).host}</span>}
+              </span>
+              <img className="p-captura" src={p.captura ?? p.logo} alt={`${t.captura} ${p.nombre}`} loading="lazy" />
+              <span className="brillo" aria-hidden />
+            </span>
+          )
           return (
             <Reveal key={p.id} className={`proyecto${i % 2 ? ' inv' : ''}`}>
               {p.url ? (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} className="p-media" style={{ ['--c' as string]: p.color }}>
-                  {img}
+                <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} className="p-media" data-tilt="6">
+                  {marco}
                 </a>
               ) : (
-                <div className="p-media" style={{ ['--c' as string]: p.color }}>{img}</div>
+                <div className="p-media" data-tilt="6">{marco}</div>
               )}
               <div className="p-info">
                 <h3>{p.nombre}</h3>

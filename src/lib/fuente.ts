@@ -1,3 +1,3 @@
-import { Space_Grotesk } from 'next/font/google'
+import { Montserrat } from 'next/font/google'
 
-export const grotesk = Space_Grotesk({ variable: '--font-sans', subsets: ['latin'] })
+export const montserrat = Montserrat({ variable: '--font-sans', subsets: ['latin'], display: 'swap' })
