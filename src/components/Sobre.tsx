@@ -1,6 +1,7 @@
 import { PERFIL, PROYECTOS, STACK, TEXTOS, type Lang } from '@/lib/data'
 import Contador from './Contador'
 import Reveal from './Reveal'
+import TituloMascara from './TituloMascara'
 
 export default function Sobre({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
@@ -11,7 +12,7 @@ export default function Sobre({ lang }: { lang: Lang }) {
       <Reveal className="sobre">
         <div className="sobre-top">
           <img className="sobre-foto" src="/thiago.jpeg" alt={PERFIL.nombre} width={168} height={168} loading="lazy" />
-          <h2>{t.sobre.titulo}</h2>
+          <TituloMascara>{t.sobre.titulo}</TituloMascara>
         </div>
         <div className="sobre-txt">
           {t.sobre.parrafos.map(p => <p key={p}>{p}</p>)}

@@ -66,20 +66,40 @@ img { display: block; max-width: 100%; }
 }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
+/* ---------- Escena (hero + manifiesto sobre un canvas sticky) ---------- */
+.escena { position: relative; }
+/* sin movimiento el canvas queda solo detrás del hero; con movimiento acompaña todo el tramo */
+.escena-3d { position: absolute; inset: 0 0 auto 0; height: 100svh; z-index: 0; pointer-events: none; }
+.escena-sticky { position: sticky; top: 0; height: 100svh; }
+
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; min-height: min(100svh, 940px);
+  position: relative; z-index: 1; min-height: 100svh;
   display: grid; align-items: center;
   padding: 120px var(--m) 80px;
-  overflow: hidden;
 }
-.hero-3d { position: absolute; inset: 0; z-index: 0; }
 /* scrim neutro para que el texto se lea sobre la escena 3D */
-.hero-3d::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to right, rgba(8, 9, 11, 0.8) 0%, transparent 55%);
+.hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to right, rgba(8, 9, 11, 0.82) 0%, transparent 58%);
 }
-.hero-copy { position: relative; z-index: 2; max-width: 1000px; }
+.hero-copy { position: relative; max-width: 1000px; }
+.hero-tocar {
+  position: absolute; right: var(--m); bottom: 44px;
+  display: none; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--gris);
+}
+.hero-tocar span { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+
+/* ---------- Manifiesto ---------- */
+.manifiesto { position: relative; z-index: 1; }
+.manifiesto-pin { display: grid; place-items: center; padding: clamp(96px, 12vw, 180px) var(--m); }
+.manifiesto-txt {
+  max-width: 1180px;
+  font-size: clamp(30px, 4.6vw, 72px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.manifiesto-txt .acc { color: var(--acc); }
 h1 { font-size: clamp(40px, 7vw, 112px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
 .hero-titulo .linea { display: block; }
 .hero-titulo .palabra { display: inline-block; white-space: nowrap; }
@@ -92,11 +112,23 @@ h2 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.
 h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; line-height: 1.08; font-weight: 700; }
 
 /* ---------- Proyectos ---------- */
+.proyectos-sec { position: relative; z-index: 1; padding: clamp(64px, 7vw, 112px) var(--m); max-width: 1440px; margin: 0 auto; }
+.proyectos-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(40px, 5vw, 72px); }
+.proyectos-head h2 { margin-bottom: 0; }
+.proyectos-meta { display: none; align-items: center; gap: 14px; padding-bottom: 10px; font-size: 14px; color: var(--gris); white-space: nowrap; }
+.proyectos-barra { width: 140px; height: 2px; background: rgba(255, 255, 255, 0.12); }
+.proyectos-barra i {
+  display: block; height: 100%; background: var(--acc); transform-origin: 0 50%;
+  transform: scaleX(calc((1 + var(--p, 0) * (var(--n) - 1)) / var(--n)));
+}
+.proyectos-total { color: var(--txt); font-variant-numeric: tabular-nums; }
 .proyectos { display: grid; gap: clamp(96px, 11vw, 160px); }
 .proyecto { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
 .proyecto.inv { grid-template-columns: 1fr 1.3fr; }
-.proyecto.inv .p-media { order: 2; }
+.proyecto.inv .p-pantalla { order: 2; }
+.p-pantalla { perspective: 1400px; }
 .p-media { display: block; perspective: 1100px; }
+.p-num { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 700; color: var(--acc); font-variant-numeric: tabular-nums; }
 /* marco tipo ventana en la paleta del sitio; la captura flota por delante con translateZ */
 .p-marco {
   position: relative; display: block;
@@ -209,7 +241,25 @@ h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; line-height: 
 .footer-nombre span { display: inline-block; }
 .footer-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-size: 14px; color: var(--gris); }
 
+/* ---------- Títulos con máscara ---------- */
+.t-mascara { overflow: hidden; padding-bottom: 0.08em; }
+.t-mascara > span { display: block; }
+
 /* ---------- Efectos globales ---------- */
+/* grilla de puntos fija; con mouse, una luz la tiñe con el acento alrededor del cursor */
+.fondo {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+}
+.fondo-luz {
+  position: absolute; top: 0; left: 0; width: 480px; height: 480px; margin: -240px 0 0 -240px;
+  background-image: radial-gradient(circle, rgba(124, 245, 200, 0.85) 1.2px, transparent 1.8px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  opacity: 0; transition: opacity 500ms ease;
+}
+html.cursor-on .fondo-luz { opacity: 1; }
 .progreso {
   position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; pointer-events: none;
   background: var(--acc); transform-origin: 0 50%; transform: scaleX(var(--p, 0));
@@ -224,6 +274,7 @@ html.cursor-on .cursor-punto, html.cursor-on .cursor-aro { display: block; }
 html.cursor-on, html.cursor-on * { cursor: none; }
 html.cursor-hover .cursor-aro { scale: 1.6; background-color: rgba(124, 245, 200, 0.08); border-color: var(--acc); }
 html.cursor-down .cursor-aro { scale: 0.8; }
+html.cursor-blob .cursor-aro { scale: 2.2; background-color: rgba(124, 245, 200, 0.06); border-color: var(--acc); }
 
 /* ---------- Movimiento ---------- */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -232,6 +283,33 @@ html.cursor-down .cursor-aro { scale: 0.8; }
   .hero-titulo .letra { animation: letra 650ms var(--ease-out) both; animation-delay: calc(var(--i) * 22ms + 60ms); }
   .hero-copy > :not(h1) { animation: subir 800ms var(--ease-out) both; animation-delay: 520ms; }
   .hero-copy > :nth-child(3) { animation-delay: 620ms; }
+
+  /* el canvas acompaña hero + manifiesto; el texto del hero se va con el scroll */
+  .escena-3d { inset: 0; height: auto; }
+  .hero-copy { transform: translateY(calc(var(--p, 0) * -140px)); opacity: calc(1 - var(--p, 0) * 1.7); }
+  @keyframes latido { 50% { scale: 1.8; opacity: 0.4; } }
+  .hero-tocar { display: flex; opacity: calc(1 - var(--p, 0) * 3); animation: subir 800ms var(--ease-out) 1400ms both; }
+  .hero-tocar span { animation: latido 1800ms ease-in-out infinite; }
+
+  /* manifiesto: se pinea y las palabras se encienden de a una */
+  .manifiesto { height: 230vh; }
+  .manifiesto-pin { position: sticky; top: 0; height: 100svh; padding-block: 0; }
+  .manifiesto-txt span {
+    --o: clamp(0.13, calc((var(--p, 0) - 0.06) * var(--n) * 1.45 - var(--i) + 1), 1);
+    display: inline-block; white-space: pre;
+    opacity: var(--o);
+    transform: translateY(calc((1 - var(--o)) * 0.18em));
+  }
+
+  /* títulos: entran desde abajo recortados por su propia caja */
+  .reveal > .t-mascara { opacity: 1; transform: none; }
+  .t-mascara > span { transform: translateY(108%); transition: transform 1000ms var(--ease-out); }
+  .reveal.in .t-mascara > span { transform: none; }
+
+  /* proyectos en lista (mobile): cada uno aparece al entrar en vista */
+  @supports (animation-timeline: view()) {
+    .proyecto > * { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
 
   /* tilt: mientras se mueve el mouse la respuesta es casi inmediata, al salir vuelve suave */
   .tilting .p-marco, .servicio.tilting { transition: transform 120ms linear, border-color 300ms ease; }
@@ -269,13 +347,55 @@ html.cursor-down .cursor-aro { scale: 0.8; }
   .reveal.in > :nth-child(n + 4) { transition-delay: 210ms; }
 }
 
+/* ---------- Proyectos en horizontal (escritorio con movimiento) ---------- */
+@media (min-width: 861px) and (min-height: 600px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .proyectos-sec { max-width: none; padding: 0; height: calc(var(--n) * 100vh); }
+  .proyectos-pin {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; padding-top: clamp(88px, 12vh, 120px);
+  }
+  .proyectos-head { width: 100%; max-width: 1440px; margin: 0 auto clamp(16px, 3vh, 40px); padding: 0 var(--m); }
+  .proyectos-head h2 { font-size: clamp(34px, 4.2vw, 64px); }
+  .proyectos-meta { display: flex; }
+  .proyectos {
+    flex: 1; display: flex; gap: 0; align-items: center;
+    width: calc(var(--n) * 100%);
+    transform: translate3d(calc(var(--p, 0) * (var(--n) - 1) / var(--n) * -100%), 0, 0);
+    will-change: transform;
+  }
+  .proyecto, .proyecto.inv {
+    /* --d: distancia del proyecto al centro de la pantalla (0 = centrado, ±1 = a un panel) */
+    --d: calc(var(--p, 0) * (var(--n) - 1) - var(--i));
+    --ad: max(var(--d), calc(var(--d) * -1));
+    flex: 0 0 calc(100% / var(--n));
+    grid-template-columns: 1.25fr 1fr;
+    padding: 0 max(var(--m), calc((100vw - 1360px) / 2)) clamp(24px, 5vh, 56px);
+  }
+  .proyecto > * { animation: none; }
+  .proyecto.inv .p-pantalla { order: 0; }
+  .p-pantalla > .p-media {
+    max-width: calc((100vh - 280px) * 1.5);
+    transform: rotateY(calc(clamp(-1, var(--d), 1) * 32deg)) translateZ(calc(var(--ad) * -220px));
+    opacity: calc(1 - var(--ad) * 0.55);
+  }
+  .p-info { transform: translateX(calc(var(--d) * -12vw)); opacity: calc(1 - var(--ad) * 1.5); }
+  .p-resumen { margin: 16px 0; font-size: 17px; }
+  .p-puntos { margin-bottom: 22px; }
+  .p-stack { margin-bottom: 24px; }
+}
+@media (min-width: 861px) and (max-height: 840px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .proyectos-sec .p-puntos { display: none; }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
   .nav-links, .nav-cv { display: none; }
   .hero { align-items: end; padding-bottom: 64px; }
-  .hero-3d::after { background: linear-gradient(to top, var(--bg) 30%, transparent 75%); }
+  .hero::before { background: linear-gradient(to top, var(--bg) 30%, transparent 75%); }
+  .hero-tocar { display: none !important; }
+  .proyectos-head { display: block; }
   .proyecto, .proyecto.inv, .sobre-txt, .servicios { grid-template-columns: 1fr; }
-  .proyecto.inv .p-media { order: 0; }
+  .proyecto.inv .p-pantalla { order: 0; }
   .servicios-head { position: static; }
   .sobre-datos { gap: 12px; }
 }
