@@ -1,31 +1,65 @@
 import { CONTACTO, CV_URL, PERFIL, TEXTOS, type Lang } from '@/lib/data'
-import HeroFoto from './HeroFoto'
+import HoraSalta from './HoraSalta'
+import { Flecha } from './Iconos'
+import Lineas from './Lineas'
 
+/**
+ * Hero editorial: nombre enorme en dos líneas que suben con máscara, el rol en peso fino,
+ * la foto a la derecha (se revela a color donde pasa el cursor) y una franja de datos al pie.
+ */
 export default function Hero({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
+  const [nombre, apellido] = PERFIL.nombre.split(' ')
   return (
     <section id="inicio" className="hero">
-      <HeroFoto alt={t.hero.foto} />
-      <div className="hero-txt">
-        <h1>{PERFIL.nombre}</h1>
-        <p className="hero-rol">{t.hero.rol}</p>
-        <p className="hero-lugar">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-            <circle cx="12" cy="9.5" r="2.5" />
-          </svg>
-          {PERFIL.ciudad}
-        </p>
-        <p className="hero-intro">{t.hero.intro}</p>
-        <div className="cta">
-          <a href="#proyectos" className="btn">{t.hero.verProyectos}</a>
-          <a href={CV_URL} download className="btn btn-ghost">{t.nav.cv}</a>
+      <div className="wrap hero-grid">
+        <h1 className="hero-nombre">
+          <Lineas como="span" texto={nombre} alCargar />
+          <Lineas como="span" texto={apellido} alCargar demora={90} />
+        </h1>
+
+        <div className="hero-foto" data-revelar>
+          <img className="hero-foto-gris" src="/thiago.jpeg" alt={t.hero.foto} width={254} height={254} fetchPriority="high" />
+          <img className="hero-foto-color" src="/thiago.jpeg" alt="" width={254} height={254} aria-hidden />
         </div>
-        <ul className="hero-links">
-          <li><a href={CONTACTO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href={CONTACTO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href={CONTACTO.email}>Email</a></li>
-        </ul>
+
+        <Lineas como="p" className="hero-rol" texto={t.hero.rol} alCargar demora={220} />
+
+        <div className="hero-pie">
+          <p className="hero-intro">{t.hero.intro}</p>
+          <div className="acciones">
+            <a href="#proyectos" className="btn">
+              {t.hero.verProyectos}
+              <Flecha dir="abajo" />
+            </a>
+            <a href={CV_URL} download className="link">
+              {t.nav.cv}
+              <Flecha dir="abajo" />
+            </a>
+          </div>
+        </div>
+
+        <dl className="hero-datos">
+          <div>
+            <dt>{t.hero.base}</dt>
+            <dd>{PERFIL.ciudad}</dd>
+          </div>
+          <div>
+            <dt>{t.hero.hora}</dt>
+            <dd><HoraSalta /></dd>
+          </div>
+          <div>
+            <dt>{t.hero.estudio}</dt>
+            <dd>{PERFIL.marca}</dd>
+          </div>
+          <div>
+            <dt>{t.hero.redes}</dt>
+            <dd className="hero-redes">
+              <a className="link" href={CONTACTO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className="link" href={CONTACTO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   )

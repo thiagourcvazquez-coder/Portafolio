@@ -22,7 +22,6 @@ const es = {
     proyectos: 'Proyectos',
     sobre: 'Sobre mí',
     servicios: 'Servicios',
-    contacto: 'Contacto',
     cv: 'Descargar CV',
     hablemos: 'Hablemos',
     otro: { texto: 'EN', href: '/en', lang: 'en', label: 'Read in English' },
@@ -33,13 +32,16 @@ const es = {
       'Hola, soy Thiago. Diseño y desarrollo sitios y sistemas para negocios reales: turneros que cobran la seña solos, tiendas con Mercado Pago y paneles para que cada cliente gestione su contenido. Hoy trabajo por mi cuenta con TM Soluciones Digitales.',
     verProyectos: 'Ver proyectos',
     foto: 'Foto de Thiago Vazquez',
+    base: 'Base',
+    hora: 'Hora en Salta',
+    estudio: 'Estudio',
+    redes: 'En línea',
   },
+  /** labels chicos de cada sección (el número lo pone el componente) */
+  labels: { proyectos: 'Trabajo', sobre: 'Perfil', servicios: 'Servicios', contacto: 'Contacto' },
   proyectos: {
     titulo: 'Proyectos en producción',
     verSitio: 'Ver sitio en vivo',
-    privado: 'Proyecto privado',
-    captura: 'Captura de',
-    tecnologias: 'Tecnologías',
   },
   sobre: {
     titulo: 'Sobre mí',
@@ -48,9 +50,14 @@ const es = {
       'Pasé por Campy, haciendo software para sitios remotos, y hoy trabajo por mi cuenta con TM Soluciones Digitales. Me gusta hablar directo con quien tiene el negocio, entender cómo trabaja y entregar algo que pueda usar desde el primer día.',
     ],
     stack: 'Con qué trabajo',
+    recorrido: 'Recorrido',
+    etapas: [
+      { cuando: 'Antes', donde: 'Campy', que: 'Software para sitios remotos.' },
+      { cuando: 'Hoy', donde: 'TM Soluciones Digitales', que: 'Por mi cuenta: sitios y sistemas para negocios reales.' },
+    ],
+    grupos: ['Frontend', 'Backend y datos', 'Pagos y deploy'],
   },
   servicios: {
-    titulo: 'Servicios',
     sub: 'De la idea al deploy, con Next.js, React y Supabase.',
     lista: [
       { t: 'Sitios institucionales', d: 'Landing rápidas, responsive y pensadas para posicionar en Google y convertir consultas.' },
@@ -73,7 +80,6 @@ const en: typeof es = {
     proyectos: 'Projects',
     sobre: 'About',
     servicios: 'Services',
-    contacto: 'Contact',
     cv: 'Download CV',
     hablemos: "Let's talk",
     otro: { texto: 'ES', href: '/', lang: 'es', label: 'Ver en español' },
@@ -84,13 +90,15 @@ const en: typeof es = {
       "Hi, I'm Thiago. I design and build sites and systems for real businesses: booking tools that collect the deposit on their own, online stores with Mercado Pago and dashboards so each client can manage their own content. Today I work independently as TM Soluciones Digitales.",
     verProyectos: 'View projects',
     foto: 'Photo of Thiago Vazquez',
+    base: 'Based in',
+    hora: 'Salta local time',
+    estudio: 'Studio',
+    redes: 'Online',
   },
+  labels: { proyectos: 'Work', sobre: 'Profile', servicios: 'Services', contacto: 'Contact' },
   proyectos: {
     titulo: 'Projects in production',
     verSitio: 'View live site',
-    privado: 'Private project',
-    captura: 'Screenshot of',
-    tecnologias: 'Technologies',
   },
   sobre: {
     titulo: 'About me',
@@ -99,9 +107,14 @@ const en: typeof es = {
       'I worked at Campy, building software for remote sites, and today I work independently as TM Soluciones Digitales. I like talking directly with the business owner, understanding how they work and delivering something they can use from day one.',
     ],
     stack: 'What I work with',
+    recorrido: 'Path',
+    etapas: [
+      { cuando: 'Before', donde: 'Campy', que: 'Software for remote sites.' },
+      { cuando: 'Today', donde: 'TM Soluciones Digitales', que: 'Independent: sites and systems for real businesses.' },
+    ],
+    grupos: ['Frontend', 'Backend and data', 'Payments and deploy'],
   },
   servicios: {
-    titulo: 'Services',
     sub: 'From idea to deploy, with Next.js, React and Supabase.',
     lista: [
       { t: 'Business websites', d: 'Fast, responsive landing pages built to rank on Google and turn visits into inquiries.' },
@@ -130,17 +143,53 @@ export type Proyecto = {
   captura: string | null
   logo: string
   url: string | null
+  /** color de acento propio de la tarjeta */
+  color: string
 } & Record<Lang, TextoProyecto>
 
+/** sitio oficial del club: cambiar acá si se muda de dominio */
+export const URL_JUVENTUD = 'https://juventudantoniana.com.ar'
+
 export const PROYECTOS: Proyecto[] = [
+  {
+    id: 'juventud-antoniana',
+    nombre: 'Centro Juventud Antoniana',
+    anio: '2026',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'zod', 'Resend', 'Vercel'],
+    captura: '/proyectos/juventud.webp',
+    logo: '/proyectos/juventud-logo.png',
+    url: URL_JUVENTUD,
+    color: '#7aa2ff',
+    es: {
+      tipo: 'Sitio oficial de club + panel con roles',
+      resumen:
+        'Sitio oficial del Centro Juventud Antoniana de Salta: noticias, socios, polideportivo, historia y una sección de partidos del Federal A que se actualiza sola.',
+      puntos: [
+        'Partidos, posiciones y fixture sincronizados desde Promiedos con una Edge Function de Supabase.',
+        'Panel con roles (admin y prensa) para noticias, fotos, socios, consultas y horarios.',
+        'Formulario de contacto propio con antispam: guarda la consulta en la base y avisa por mail.',
+      ],
+    },
+    en: {
+      tipo: 'Official club website + role-based panel',
+      resumen:
+        'Official website of Centro Juventud Antoniana in Salta: news, membership, sports center, history and a Federal A matches section that updates itself.',
+      puntos: [
+        'Matches, standings and fixtures synced from Promiedos through a Supabase Edge Function.',
+        'Role-based panel (admin and press) for news, photos, members, inquiries and office hours.',
+        'Custom contact form with anti-spam: saves each inquiry to the database and sends an email.',
+      ],
+    },
+  },
   {
     id: 'estudio-penal',
     nombre: 'Vazquez Estudio Penal',
     anio: '2026',
     stack: ['Next.js 16', 'React 19', 'Tailwind 4', 'Supabase', 'Nodemailer', 'Vercel'],
-    captura: '/proyectos/estudio.png',
+    captura: '/proyectos/estudio.webp',
     logo: '/proyectos/estudio-logo.webp',
     url: 'https://vazquezestudiopenal.com.ar',
+    color: '#f2c14e',
     es: {
       tipo: 'Sitio institucional + backoffice',
       resumen:
@@ -167,9 +216,10 @@ export const PROYECTOS: Proyecto[] = [
     nombre: 'Don Valdez Barber Studio',
     anio: '2026',
     stack: ['Next.js 16', 'React 19', 'Supabase', 'Mercado Pago', 'Tailwind 4', 'zod'],
-    captura: '/proyectos/donvaldez.png',
+    captura: '/proyectos/donvaldez.webp',
     logo: '/proyectos/donvaldez-logo.png',
     url: 'https://don-valdez.vercel.app',
+    color: '#ff7a4d',
     es: {
       tipo: 'Turnero online + pagos',
       resumen:
@@ -196,9 +246,10 @@ export const PROYECTOS: Proyecto[] = [
     nombre: 'Punto Norte',
     anio: '2026',
     stack: ['Next.js', 'React', 'Fastify', 'Prisma', 'Supabase', 'Mercado Pago', 'Vite'],
-    captura: '/proyectos/puntonorte.png',
+    captura: '/proyectos/puntonorte.webp',
     logo: '/proyectos/puntonorte-logo.png',
     url: 'https://punto-norte-frontend.vercel.app',
+    color: '#b9a6ff',
     es: {
       tipo: 'Plataforma para colectivo musical',
       resumen:
@@ -222,7 +273,9 @@ export const PROYECTOS: Proyecto[] = [
   },
 ]
 
+/** mismo stack de siempre, agrupado: el orden coincide con TEXTOS[lang].sobre.grupos */
 export const STACK = [
-  'Next.js', 'React', 'TypeScript', 'Node.js', 'Supabase', 'PostgreSQL', 'Mercado Pago',
-  'Tailwind', 'Three.js', 'Prisma', 'Fastify', 'Vercel',
+  ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Three.js'],
+  ['Node.js', 'Fastify', 'Prisma', 'Supabase', 'PostgreSQL'],
+  ['Mercado Pago', 'Vercel'],
 ]
