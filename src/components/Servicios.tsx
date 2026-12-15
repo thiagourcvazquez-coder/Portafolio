@@ -1,5 +1,6 @@
 import { STACK, TEXTOS, type Lang } from '@/lib/data'
 import Reveal from './Reveal'
+import TituloMascara from './TituloMascara'
 
 // íconos de trazo: se dibujan al aparecer y tienen un gesto propio al pasar el mouse
 const ICONOS = [
@@ -37,7 +38,7 @@ export default function Servicios({ lang }: { lang: Lang }) {
     <>
       <section id="servicios" className="seccion servicios">
         <Reveal className="servicios-head">
-          <h2>{t.servicios.titulo}</h2>
+          <TituloMascara>{t.servicios.titulo}</TituloMascara>
           <p>{t.servicios.sub}</p>
         </Reveal>
         <Reveal className="servicios-grid">

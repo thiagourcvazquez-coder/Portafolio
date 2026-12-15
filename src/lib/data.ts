@@ -31,9 +31,14 @@ const es = {
     titulo: ['Sitios web que', 'trabajan por vos.'],
     sub: 'Soy Thiago Vazquez, desarrollador web full stack en Salta. Diseño y desarrollo sitios y sistemas que reservan, cobran y se administran solos.',
     verProyectos: 'Ver proyectos',
+    tocar: 'Tocá la forma',
   },
+  // las palabras entre *asteriscos* se iluminan con el acento
+  manifiesto:
+    'No hago sitios que solo se vean bien. Los hago para que *reserven turnos,* *cobren señas* y le ahorren horas de trabajo a quien los usa.',
   proyectos: {
     titulo: 'Proyectos en producción',
+    deslizar: 'Seguí bajando',
     verSitio: 'Ver sitio en vivo',
     privado: 'Proyecto privado',
     captura: 'Captura de',
@@ -80,9 +85,13 @@ const en: typeof es = {
     titulo: ['Websites that', 'work for you.'],
     sub: "I'm Thiago Vazquez, a full stack web developer in Salta, Argentina. I design and build sites and systems that take bookings, collect payments and run themselves.",
     verProyectos: 'View projects',
+    tocar: 'Tap the shape',
   },
+  manifiesto:
+    "I don't build sites that just look good. I build them to *take bookings,* *collect deposits* and save hours of work for the people who use them.",
   proyectos: {
     titulo: 'Projects in production',
+    deslizar: 'Keep scrolling',
     verSitio: 'View live site',
     privado: 'Private project',
     captura: 'Screenshot of',

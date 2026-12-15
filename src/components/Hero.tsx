@@ -1,5 +1,4 @@
 import { CV_URL, TEXTOS, type Lang } from '@/lib/data'
-import HeroVisual from './HeroVisual'
 
 type Letra = { c: string; i: number }
 
@@ -37,10 +36,7 @@ function Titulo({ lineas }: { lineas: string[] }) {
 export default function Hero({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
-    <section id="inicio" className="hero">
-      <div className="hero-3d" aria-hidden>
-        <HeroVisual />
-      </div>
+    <section id="inicio" className="hero" data-scroll="salida">
       <div className="hero-copy">
         <Titulo lineas={t.hero.titulo} />
         <p className="hero-sub">{t.hero.sub}</p>
@@ -49,6 +45,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           <a href={CV_URL} download className="btn btn-ghost">{t.nav.cv}</a>
         </div>
       </div>
+      <p className="hero-tocar" aria-hidden><span />{t.hero.tocar}</p>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { CONTACTO, CV_URL, TEXTOS, whatsapp, type Lang } from '@/lib/data'
 import ContactoVisual from './ContactoVisual'
 import Reveal from './Reveal'
+import TituloMascara from './TituloMascara'
 
 export default function Contacto({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
@@ -10,7 +11,7 @@ export default function Contacto({ lang }: { lang: Lang }) {
         <ContactoVisual />
       </div>
       <Reveal className="contacto-copy">
-        <h2>{t.contacto.titulo}</h2>
+        <TituloMascara>{t.contacto.titulo}</TituloMascara>
         <p className="contacto-sub">{t.contacto.sub}</p>
         <div className="cta">
           <a href={whatsapp(t.contacto.mensaje)} target="_blank" rel="noopener noreferrer" className="btn">{t.contacto.whatsapp}</a>
