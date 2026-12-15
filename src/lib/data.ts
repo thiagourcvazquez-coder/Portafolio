@@ -31,7 +31,7 @@ const es = {
     otro: { texto: 'EN', href: '/en', lang: 'en', label: 'Read in English' },
   },
   hero: {
-    hola: 'Hola, soy Thiago Vazquez.',
+    hola: 'Hola, soy Thiago.',
     titulo: 'Hago sitios que toman turnos, cobran y avisan solos.',
     intro:
       'Programo desde Salta, por mi cuenta, con TM Soluciones Digitales. Vos atendés tu negocio; el sitio reserva, cobra la seña y te manda el mail. Yo me ocupo de que no se rompa.',
@@ -49,7 +49,7 @@ const es = {
     hizo: 'Lo que hace',
     con: 'Hecho con',
     verSitio: 'Abrir el sitio',
-    cursor: 'Abrir',
+    abrir: 'Ver el caso',
   },
   sobre: {
     label: 'Quién soy',
@@ -84,6 +84,7 @@ const es = {
     mail: 'O por mail',
     mensaje: 'Hola Thiago, vi tu portafolio y quiero consultarte por un proyecto.',
     hecho: 'Hecho a mano en Salta.',
+    arriba: 'Volver arriba',
   },
 }
 
@@ -98,7 +99,7 @@ const en: typeof es = {
     otro: { texto: 'ES', href: '/', lang: 'es', label: 'Ver en español' },
   },
   hero: {
-    hola: "Hi, I'm Thiago Vazquez.",
+    hola: "Hi, I'm Thiago.",
     titulo: 'I build sites that book, charge and follow up on their own.',
     intro:
       "I'm a developer in Salta, Argentina, working on my own as TM Soluciones Digitales. You run your business; the site books the slot, collects the deposit and emails you. My job is making sure it doesn't break.",
@@ -116,7 +117,7 @@ const en: typeof es = {
     hizo: 'What it does',
     con: 'Built with',
     verSitio: 'Open the site',
-    cursor: 'Open',
+    abrir: 'See the case',
   },
   sobre: {
     label: 'About',
@@ -151,6 +152,7 @@ const en: typeof es = {
     mail: 'Or by email',
     mensaje: "Hi Thiago, I saw your portfolio and I'd like to ask about a project.",
     hecho: 'Handmade in Salta.',
+    arriba: 'Back to top',
   },
 }
 

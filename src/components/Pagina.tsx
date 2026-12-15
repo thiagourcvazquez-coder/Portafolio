@@ -4,25 +4,26 @@ import Hero from './Hero'
 import Trabajos from './Trabajos'
 import Sobre from './Sobre'
 import Servicios from './Servicios'
-import Contacto, { Pie } from './Contacto'
+import Contacto from './Contacto'
 import Efectos from './Efectos'
 
+/**
+ * La página es una hoja de papel (main) apoyada sobre el cierre naranja: al llegar al final,
+ * la hoja sigue subiendo y deja ver el contacto que estaba debajo (ver .cierre en globals).
+ */
 export default function Pagina({ lang }: { lang: Lang }) {
   return (
     <>
       <a href="#trabajos" className="saltar">{lang === 'es' ? 'Saltar a los trabajos' : 'Skip to the work'}</a>
       <Nav lang={lang} />
-      <main>
+      <main className="hoja">
         <Hero lang={lang} />
         <Trabajos lang={lang} />
         <Sobre lang={lang} />
         <Servicios lang={lang} />
-        <Contacto lang={lang} />
       </main>
-      <Pie lang={lang} />
-      <div className="cursor" aria-hidden>
-        <span className="cursor-txt" />
-      </div>
+      <Contacto lang={lang} />
+      <div className="cursor" aria-hidden />
       <Efectos />
     </>
   )

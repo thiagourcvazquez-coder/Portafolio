@@ -1,25 +1,35 @@
+import { Fragment } from 'react'
 import { STACK, TEXTOS, type Lang } from '@/lib/data'
-import Lineas from './Lineas'
 
-/** Quién soy, sobre hueso: el título grande a la izquierda, el texto y dos tablas cortas a la derecha. */
+/**
+ * Quién soy, en tinta: la banda entra como una cortina que se abre hacia los bordes y la frase grande
+ * se va entintando palabra por palabra con el scroll (cada palabra tiene su propia view-timeline).
+ */
 export default function Sobre({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   const [primero, ...resto] = t.sobre.parrafos
   return (
-    <section id="sobre" className="sobre claro">
-      <div className="wrap sobre-grid">
-        <header className="sobre-head">
-          <p className="label"><span>02</span>{t.sobre.label}</p>
-          <Lineas como="h2" texto={t.sobre.titulo} />
-        </header>
+    <section id="sobre" className="sobre">
+      <div className="wrap">
+        <p className="rotulo"><span>(02)</span>{t.sobre.label}</p>
+        <h2 className="declaracion">
+          {/* el espacio va afuera: dentro de un inline-block se perdería al final */}
+          {t.sobre.titulo.split(' ').map((p, i) => (
+            <Fragment key={i}>
+              <span className="palabra">{p}</span>{' '}
+            </Fragment>
+          ))}
+        </h2>
 
-        <div className="sobre-txt">
-          <p className="sobre-lead">{primero}</p>
-          {resto.map(p => <p key={p}>{p}</p>)}
+        <div className="sobre-grid">
+          <div className="sobre-txt">
+            <p className="sobre-lead">{primero}</p>
+            {resto.map(p => <p key={p}>{p}</p>)}
+          </div>
 
           <div className="tablas">
             <div className="tabla">
-              <h3 className="label">{t.sobre.recorrido}</h3>
+              <h3 className="rotulo">{t.sobre.recorrido}</h3>
               <ol>
                 {t.sobre.etapas.map((e, i) => (
                   <li key={e.donde} className={i === t.sobre.etapas.length - 1 ? 'hoy' : undefined}>
@@ -33,7 +43,7 @@ export default function Sobre({ lang }: { lang: Lang }) {
               </ol>
             </div>
             <div className="tabla">
-              <h3 className="label">{t.sobre.stack}</h3>
+              <h3 className="rotulo">{t.sobre.stack}</h3>
               <ul>
                 {STACK.map((grupo, i) => (
                   <li key={t.sobre.grupos[i]}>
