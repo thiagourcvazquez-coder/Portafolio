@@ -1,62 +1,61 @@
 import { PROYECTOS, TEXTOS, type Lang } from '@/lib/data'
-import Reveal from './Reveal'
-import TituloMascara from './TituloMascara'
+import Encabezado from './Encabezado'
+import { Flecha } from './Iconos'
+import VistaFlotante from './VistaFlotante'
 
-/** Lista vertical: captura en un marco tipo ventana (tilt con el cursor) y la ficha al lado. */
+/**
+ * Lista grande de títulos. Con puntero fino la captura aparece flotando y sigue al cursor
+ * (VistaFlotante); en pantallas táctiles cada fila muestra su captura arriba, como tarjeta simple.
+ */
 export default function Proyectos({ lang }: { lang: Lang }) {
-  const t = TEXTOS[lang].proyectos
+  const t = TEXTOS[lang]
   return (
     <section id="proyectos" className="seccion">
-      <Reveal>
-        <TituloMascara>{t.titulo}</TituloMascara>
-      </Reveal>
+      <div className="wrap">
+        <Encabezado n={1} label={t.labels.proyectos} titulo={t.proyectos.titulo} />
 
-      <div className="proyectos">
-        {PROYECTOS.map((p, i) => {
-          const tx = p[lang]
-          const marco = (
-            <span className="p-marco">
-              <span className="p-barra" aria-hidden>
-                <i /><i /><i />
-                {p.url && <span>{new URL(p.url).host}</span>}
-              </span>
-              <img className="p-captura" src={p.captura ?? p.logo} alt={`${t.captura} ${p.nombre}`} loading="lazy" />
-              <span className="brillo" aria-hidden />
-            </span>
-          )
-          return (
-            <Reveal key={p.id} className={`proyecto${i % 2 ? ' inv' : ''}`}>
-              <div className="p-pantalla">
+        <ol className="lista-proyectos" data-vista>
+          {PROYECTOS.map((p, i) => {
+            const tx = p[lang]
+            const host = p.url ? new URL(p.url).host.replace(/^www\./, '') : null
+            const contenido = (
+              <>
+                <img className="fila-captura" src={p.captura ?? p.logo} alt="" loading="lazy" width={1440} height={900} />
+                <span className="fila-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="fila-titulo">
+                  <span className="fila-nombre">{p.nombre}</span>
+                  <span className="fila-resumen">{tx.resumen}</span>
+                  <span className="fila-puntos">
+                    {tx.puntos.map(x => <span key={x}>{x}</span>)}
+                  </span>
+                </span>
+                <span className="fila-meta">
+                  <span>{tx.tipo}</span>
+                  <span>{p.stack.slice(0, 4).join(' / ')}</span>
+                </span>
+                <span className="fila-anio">
+                  {p.anio}
+                  {host ? <Flecha dir="afuera" /> : null}
+                  {host ? <span className="sr-only">{`${t.proyectos.verSitio}: ${host}`}</span> : null}
+                </span>
+              </>
+            )
+            return (
+              <li key={p.id} id={p.id} className="fila" data-vista-i={i}>
                 {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} className="p-media" data-tilt="5">
-                    {marco}
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="fila-in">
+                    {contenido}
                   </a>
                 ) : (
-                  <div className="p-media" data-tilt="5">{marco}</div>
+                  <div className="fila-in">{contenido}</div>
                 )}
-              </div>
-              <div className="p-info">
-                <h3>{p.nombre}</h3>
-                <p className="p-tipo">{tx.tipo} · {p.anio}</p>
-                <p className="p-resumen">{tx.resumen}</p>
-                <ul className="p-puntos">
-                  {tx.puntos.map(s => <li key={s}>{s}</li>)}
-                </ul>
-                <ul className="p-stack" aria-label={t.tecnologias}>
-                  {p.stack.map(s => <li key={s}>{s}</li>)}
-                </ul>
-                {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                    {t.verSitio}
-                  </a>
-                ) : (
-                  <p className="p-tipo">{t.privado}</p>
-                )}
-              </div>
-            </Reveal>
-          )
-        })}
+              </li>
+            )
+          })}
+        </ol>
       </div>
+
+      <VistaFlotante imagenes={PROYECTOS.map(p => p.captura ?? p.logo)} />
     </section>
   )
 }
