@@ -1,21 +1,23 @@
 import { CONTACTO, CV_URL, PERFIL, TEXTOS, whatsapp, type Lang } from '@/lib/data'
 import { Flecha } from './Iconos'
-import Lineas from './Lineas'
 
 const EMAIL = CONTACTO.email.replace('mailto:', '')
 
-/** Cierre en rojo poncho: la pregunta enorme, WhatsApp como acción principal y el mail grande. Pie en carbón. */
+/**
+ * Cierre en naranja señal, debajo de la hoja: la pregunta enorme, WhatsApp como acción principal,
+ * el mail grande y el pie. En pantallas altas queda pegado abajo y la hoja lo destapa al terminar.
+ */
 export default function Contacto({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
-    <section id="contacto" className="contacto">
-      <div className="wrap">
-        <p className="label"><span>04</span>{t.contacto.label}</p>
-        <Lineas como="h2" className="contacto-titulo" texto={t.contacto.titulo} />
+    <div className="cierre">
+      <section id="contacto" className="contacto wrap">
+        <p className="rotulo"><span>(04)</span>{t.contacto.label}</p>
+        <h2 className="contacto-titulo">{t.contacto.titulo}</h2>
         <div className="contacto-grid">
           <p className="contacto-sub">{t.contacto.sub}</p>
           <div className="contacto-acciones">
-            <a href={whatsapp(t.contacto.mensaje)} target="_blank" rel="noopener noreferrer" className="btn btn-claro">
+            <a href={whatsapp(t.contacto.mensaje)} target="_blank" rel="noopener noreferrer" className="btn btn-tinta">
               {t.contacto.whatsapp}
               <Flecha />
             </a>
@@ -25,23 +27,17 @@ export default function Contacto({ lang }: { lang: Lang }) {
             </p>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
+      </section>
 
-export function Pie({ lang }: { lang: Lang }) {
-  const t = TEXTOS[lang]
-  return (
-    <footer className="pie">
-      <div className="wrap pie-in">
+      <footer className="pie wrap">
         <span>© {new Date().getFullYear()} {PERFIL.nombre} · {PERFIL.marca}. {t.contacto.hecho}</span>
         <span className="pie-links">
           <a className="link" href={CONTACTO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a className="link" href={CONTACTO.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a className="link" href={CV_URL} download>{t.nav.cv}</a>
+          <a className="link" href="#inicio">{t.contacto.arriba}</a>
         </span>
-      </div>
-    </footer>
+      </footer>
+    </div>
   )
 }

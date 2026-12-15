@@ -1,83 +1,77 @@
 import { PROYECTOS, TEXTOS, type Lang } from '@/lib/data'
 import { Flecha } from './Iconos'
-import Lineas from './Lineas'
 
 const dos = (n: number) => String(n).padStart(2, '0')
 
 /**
- * Trabajos como casos: uno por pantalla, con la captura como protagonista.
- * A la izquierda, un índice pegado que marca el caso que estás viendo (Efectos lo actualiza con el scroll).
+ * Trabajos como índice: un renglón grande por sitio. Con puntero fino, pasar por un renglón cerrado
+ * muestra la captura flotando junto al cursor (.vista, la mueve Efectos). Tocarlo despliega el caso.
+ * Es un <details> nativo con name compartido: funciona sin JS, con teclado y abre uno por vez.
  */
 export default function Trabajos({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   return (
     <section id="trabajos" className="trabajos">
       <div className="wrap">
-        <header className="sec-head">
-          <p className="label"><span>01</span>{t.trabajos.label}</p>
-          <Lineas como="h2" texto={t.trabajos.titulo} />
-          <p className="sec-sub">{t.trabajos.sub}</p>
+        <header className="cabeza">
+          <p className="rotulo"><span>(01)</span>{t.trabajos.label}</p>
+          <h2 className="titulo-sec sube">{t.trabajos.titulo}</h2>
+          <p className="cabeza-sub sube">{t.trabajos.sub}</p>
         </header>
 
-        <div className="casos">
-          <nav className="indice" aria-label={t.trabajos.label}>
-            <ol>
-              {PROYECTOS.map((p, i) => (
-                <li key={p.id}>
-                  <a href={`#${p.id}`} data-indice={p.id}>
-                    <span className="indice-n">{dos(i + 1)}</span>
-                    <span className="indice-nombre">{p.nombre}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+        <div className="indice">
+          {PROYECTOS.map((p, i) => {
+            const tx = p[lang]
+            const host = new URL(p.url).host.replace(/^www\./, '')
+            return (
+              <details key={p.id} id={p.id} className="caso" name="casos" open={i === 0}>
+                <summary className="fila" data-vista={i}>
+                  <span className="fila-n">{dos(i + 1)}</span>
+                  <span className="fila-nombre">{p.nombre}</span>
+                  <span className="fila-tipo">{tx.tipo}</span>
+                  <span className="fila-anio">{p.anio}</span>
+                  <span className="fila-mas" aria-hidden />
+                  <span className="sr-only">{t.trabajos.abrir}</span>
+                </summary>
 
-          <div className="casos-lista">
-            {PROYECTOS.map((p, i) => {
-              const tx = p[lang]
-              const host = new URL(p.url).host.replace(/^www\./, '')
-              return (
-                <article key={p.id} id={p.id} className="caso" aria-labelledby={`${p.id}-t`}>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="caso-captura" data-cursor={t.trabajos.cursor} tabIndex={-1} aria-hidden>
-                    <span className="marco-barra">
-                      <span>{host}</span>
+                <div className="caso-cuerpo">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="caso-captura" tabIndex={-1} aria-hidden>
+                    <img src={p.captura} alt="" loading="lazy" decoding="async" width={1440} height={900} />
+                    <span className="caso-host">
+                      {host}
                       <Flecha dir="afuera" />
-                    </span>
-                    <span className="marco-img">
-                      <img src={p.captura} alt="" loading="lazy" decoding="async" width={1440} height={900} />
                     </span>
                   </a>
 
                   <div className="caso-txt">
-                    <p className="caso-meta">
-                      <span>{dos(i + 1)} / {dos(PROYECTOS.length)}</span>
-                      <span>{tx.tipo}</span>
-                      <span>{p.anio}</span>
-                    </p>
-                    <h3 id={`${p.id}-t`} className="caso-nombre">{p.nombre}</h3>
                     <p className="caso-resumen">{tx.resumen}</p>
-                    <div className="caso-detalle caso-hizo">
-                      <h4 className="label">{t.trabajos.hizo}</h4>
+                    <div>
+                      <h3 className="rotulo">{t.trabajos.hizo}</h3>
                       <ul className="caso-puntos">
                         {tx.puntos.map(x => <li key={x}>{x}</li>)}
                       </ul>
                     </div>
-                    <div className="caso-detalle caso-con">
-                      <h4 className="label">{t.trabajos.con}</h4>
-                      <p className="caso-stack">{p.stack.join(' · ')}</p>
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="link link-fijo caso-link">
-                        {t.trabajos.verSitio}
-                        <span className="sr-only">: {p.nombre} ({host})</span>
-                        <Flecha dir="afuera" />
-                      </a>
+                    <div>
+                      <h3 className="rotulo">{t.trabajos.con}</h3>
+                      <p className="caso-stack">{p.stack.join(' / ')}</p>
                     </div>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn caso-link">
+                      {t.trabajos.verSitio}
+                      <span className="sr-only">: {p.nombre} ({host})</span>
+                      <Flecha dir="afuera" />
+                    </a>
                   </div>
-                </article>
-              )
-            })}
-          </div>
+                </div>
+              </details>
+            )
+          })}
         </div>
+      </div>
+
+      <div className="vista" aria-hidden>
+        {PROYECTOS.map(p => (
+          <img key={p.id} src={p.captura} alt="" loading="lazy" decoding="async" width={1440} height={900} />
+        ))}
       </div>
     </section>
   )
