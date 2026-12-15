@@ -1,25 +1,14 @@
-import { Fragment } from 'react'
 import { STACK, TEXTOS, type Lang } from '@/lib/data'
 
-/**
- * Quién soy, en tinta: la banda entra como una cortina que se abre hacia los bordes y la frase grande
- * se va entintando palabra por palabra con el scroll (cada palabra tiene su propia view-timeline).
- */
+/** Quién soy: la frase, dos párrafos y dos tablas finas (recorrido y stack). */
 export default function Sobre({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang]
   const [primero, ...resto] = t.sobre.parrafos
   return (
-    <section id="sobre" className="sobre">
+    <section id="sobre" className="seccion sobre">
       <div className="wrap">
-        <p className="rotulo"><span>(02)</span>{t.sobre.label}</p>
-        <h2 className="declaracion">
-          {/* el espacio va afuera: dentro de un inline-block se perdería al final */}
-          {t.sobre.titulo.split(' ').map((p, i) => (
-            <Fragment key={i}>
-              <span className="palabra">{p}</span>{' '}
-            </Fragment>
-          ))}
-        </h2>
+        <p className="rotulo">{t.sobre.label}</p>
+        <h2 className="titulo-sec sobre-titulo">{t.sobre.titulo}</h2>
 
         <div className="sobre-grid">
           <div className="sobre-txt">
@@ -31,8 +20,8 @@ export default function Sobre({ lang }: { lang: Lang }) {
             <div className="tabla">
               <h3 className="rotulo">{t.sobre.recorrido}</h3>
               <ol>
-                {t.sobre.etapas.map((e, i) => (
-                  <li key={e.donde} className={i === t.sobre.etapas.length - 1 ? 'hoy' : undefined}>
+                {t.sobre.etapas.map(e => (
+                  <li key={e.donde}>
                     <span className="tabla-k">{e.cuando}</span>
                     <span>
                       <strong>{e.donde}</strong>
