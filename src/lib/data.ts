@@ -85,7 +85,7 @@ const es = {
   },
   contacto: {
     label: 'Contacto',
-    titulo: '¿Tu negocio todavía anota los turnos en un cuaderno?',
+    titulo: '¿Tenés un proyecto? Hagámoslo andar.',
     sub: 'Contame qué hacés y qué te está comiendo tiempo. Te respondo con una propuesta concreta, sin vueltas. Trabajo con gente de Salta y de todo el país.',
     whatsapp: 'Escribime por WhatsApp',
     mail: 'O por mail',
@@ -160,7 +160,7 @@ const en: typeof es = {
   },
   contacto: {
     label: 'Contact',
-    titulo: 'Does your business still write bookings down in a notebook?',
+    titulo: "Got a project? Let's get it running.",
     sub: "Tell me what you do and what's eating your time. I'll reply with a concrete proposal, no runaround. I work with people in Salta and all over Argentina.",
     whatsapp: 'Message me on WhatsApp',
     mail: 'Or by email',
