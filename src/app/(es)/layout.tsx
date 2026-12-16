@@ -4,13 +4,13 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portafolio-thiago-vazquez.vercel.app"),
-  title: "Thiago Vazquez · Sitios que toman turnos, cobran y avisan solos",
+  title: "Thiago Vazquez · Diseño y programo webs que trabajan por tu negocio",
   description:
-    "Soy Thiago, dev full stack en Salta. Hago sitios, turneros con seña y paneles para negocios reales con Next.js y Supabase. Mirá los que ya están andando.",
+    "Soy Thiago Vazquez, desarrollador full stack en Salta. Diseño y desarrollo sitios web, sistemas de reservas con pago online y paneles de administración para negocios, con Next.js y Supabase.",
   alternates: { canonical: "/", languages: { "es-AR": "/", en: "/en" } },
   openGraph: {
-    title: "Thiago Vazquez · Sitios que toman turnos, cobran y avisan solos",
-    description: "Sitios que toman turnos, cobran la seña y avisan solos. Hechos en Salta.",
+    title: "Thiago Vazquez · Diseño y programo webs que trabajan por tu negocio",
+    description: "Diseño y programo webs que trabajan por tu negocio. Hechas en Salta.",
     locale: "es_AR",
     type: "website",
   },

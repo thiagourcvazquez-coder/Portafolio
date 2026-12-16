@@ -17,80 +17,81 @@ export const CONTACTO = {
 export const whatsapp = (msg: string) => `https://wa.me/5493875875001?text=${encodeURIComponent(msg)}`
 
 /*
- * Voz: rioplatense, primera persona, frases cortas. Se habla de lo que hace cada sitio,
- * no de adjetivos. Todo dato sale de los proyectos reales o del CV: nada de cifras ni clientes inventados.
+ * Voz: rioplatense, primera persona, profesional, clara y cercana, en línea con TM Soluciones Digitales.
+ * Sin lunfardo ni chistes. Se habla de lo que hace cada sitio, no de adjetivos.
+ * Todo dato sale de los proyectos reales o del CV: nada de cifras ni clientes inventados.
  */
 const es = {
   nav: {
     secciones: 'Secciones',
     trabajos: 'Trabajos',
-    sobre: 'Quién soy',
-    servicios: 'Qué armo',
-    cv: 'Bajar el CV',
-    hablemos: 'Escribime',
+    sobre: 'Sobre mí',
+    servicios: 'Servicios',
+    cv: 'Descargar CV',
+    hablemos: 'Contacto',
     idioma: 'Idioma',
   },
   hero: {
     hola: 'Hola, soy Thiago.',
-    titulo: 'Hago sitios que toman turnos, cobran y avisan solos.',
+    titulo: 'Diseño y programo webs que trabajan por tu negocio.',
     intro:
-      'Programo desde Salta, por mi cuenta, con TM Soluciones Digitales. Vos atendés tu negocio; el sitio reserva, cobra la seña y te manda el mail. Yo me ocupo de que no se rompa.',
-    verTrabajos: 'Ver los trabajos',
+      'Soy desarrollador full stack en Salta y trabajo con TM Soluciones Digitales. Armo sitios rápidos, prolijos y fáciles de usar, con reservas, pagos y paneles para que gestiones todo sin depender de nadie.',
+    verTrabajos: 'Ver proyectos',
     foto: 'Thiago Vazquez',
     base: 'Desde',
-    hora: 'Acá son las',
-    estudio: 'Laburo como',
-    redes: 'Me encontrás en',
-    escena: 'Una compu y un celular en 3D mostrando mis sitios. Tocá la pantalla para pasar al siguiente.',
+    hora: 'Hora local',
+    estudio: 'Trabajo con',
+    redes: 'Redes',
+    escena: 'Una computadora y un celular en 3D que muestran mis proyectos. Tocá la pantalla para ver el siguiente.',
   },
   trabajos: {
     label: 'Trabajos',
-    titulo: 'Sitios que ya están en la calle.',
-    sub: 'Clientes reales, con el sitio andando hoy. Arrastralos o usá las flechas: el del centro te cuenta qué resolví.',
+    titulo: 'Proyectos en funcionamiento.',
+    sub: 'Sitios de clientes reales, en línea hoy. Deslizá o usá las flechas para recorrerlos: el proyecto del centro muestra qué resolví.',
     resolvi: 'Qué resolví',
-    anterior: 'Sitio anterior',
-    siguiente: 'Sitio siguiente',
-    arrastrar: 'Arrastrá',
-    carrusel: 'Carrusel de trabajos',
+    anterior: 'Proyecto anterior',
+    siguiente: 'Proyecto siguiente',
+    arrastrar: 'Deslizá',
+    carrusel: 'Carrusel de proyectos',
     de: 'de',
-    hizo: 'Lo que hace',
-    con: 'Hecho con',
-    verSitio: 'Abrir el sitio',
+    hizo: 'Funcionalidades',
+    con: 'Tecnologías',
+    verSitio: 'Visitar el sitio',
     abrir: 'Ver el caso',
   },
   sobre: {
-    label: 'Quién soy',
-    titulo: 'Salteño, programador y bastante obsesivo con los detalles.',
+    label: 'Sobre mí',
+    titulo: 'Desarrollador full stack en Salta, atento a cada detalle.',
     parrafos: [
-      'Tengo título universitario en Programación y trabajo por mi cuenta con TM Soluciones Digitales. Antes pasé por Campy, una plataforma con IA para operar sitios remotos.',
-      'Hablo directo con quien tiene el negocio. Entiendo cómo trabaja, armo algo que pueda usar desde el primer día y después lo ajustamos juntos. Sin intermediarios y sin presentaciones eternas.',
+      'Tengo título universitario en Programación y trabajo con TM Soluciones Digitales. Antes desarrollé software en Campy, una plataforma con IA para operar sitios remotos.',
+      'Trabajo en contacto directo con cada cliente. Primero entiendo cómo funciona su negocio, después desarrollo una solución que pueda usar desde el primer día y la seguimos mejorando juntos.',
     ],
-    recorrido: 'Dónde estuve',
+    recorrido: 'Trayectoria',
     etapas: [
-      { cuando: 'Antes', donde: 'Campy', que: 'Software para una plataforma con IA que opera sitios remotos.' },
-      { cuando: 'Hoy', donde: 'TM Soluciones Digitales', que: 'Lo mío: sitios y sistemas para negocios de Salta y del resto del país.' },
+      { cuando: 'Antes', donde: 'Campy', que: 'Desarrollo de software para una plataforma con IA que opera sitios remotos.' },
+      { cuando: 'Hoy', donde: 'TM Soluciones Digitales', que: 'Sitios web y sistemas a medida para negocios de Salta y de todo el país.' },
     ],
-    stack: 'Con qué laburo',
-    grupos: ['Lo que ves', 'Lo que no ves', 'Cobros y deploy'],
+    stack: 'Tecnologías',
+    grupos: ['Frontend', 'Backend', 'Pagos y despliegue'],
   },
   servicios: {
-    label: 'Qué armo',
-    titulo: 'Lo que te puedo armar.',
+    label: 'Servicios',
+    titulo: 'Cómo puedo ayudarte.',
     lista: [
-      { t: 'Tu sitio, bien hecho', d: 'Rápido, prolijo en el celular y armado para que te encuentren en Google. Nada de plantillas pesadas.' },
-      { t: 'Turnos y cobros', d: 'Reservas con seña por Mercado Pago que se confirman solas. Te enterás cuando ya está pago.' },
-      { t: 'Tu propio panel', d: 'Entrás con tu usuario y cargás novedades, fotos o consultas sin depender de mí. Prefiero que no me necesites para eso.' },
-      { t: 'Sistemas a medida', d: 'APIs, bases de datos y automatizaciones para eso que hoy hacés a mano en una planilla.' },
+      { t: 'Desarrollo web', d: 'Sitios rápidos, adaptados al celular y optimizados para aparecer en Google. Código propio, sin plantillas pesadas.' },
+      { t: 'Reservas y pagos online', d: 'Turnos y reservas con seña por Mercado Pago, que se confirman automáticamente cuando se acredita el pago.' },
+      { t: 'Paneles de administración', d: 'Un acceso propio para cargar novedades, fotos y consultas, y gestionar tu sitio sin depender de terceros.' },
+      { t: 'Sistemas a medida', d: 'APIs, bases de datos y automatizaciones que reemplazan tareas manuales y planillas.' },
     ],
   },
   contacto: {
     label: 'Contacto',
-    titulo: '¿Tenés un proyecto? Hagámoslo andar.',
-    sub: 'Contame qué hacés y qué te está comiendo tiempo. Te respondo con una propuesta concreta, sin vueltas. Trabajo con gente de Salta y de todo el país.',
+    titulo: '¿Tenés un proyecto? Hablemos.',
+    sub: 'Contame sobre tu negocio y qué necesitás resolver. Te respondo con una propuesta concreta y a medida. Trabajo con clientes de Salta y de todo el país.',
     whatsapp: 'Escribime por WhatsApp',
-    mail: 'O por mail',
+    mail: 'O por correo electrónico',
     mensaje: 'Hola Thiago, vi tu portafolio y quiero consultarte por un proyecto.',
-    hecho: 'Hecho a mano en Salta.',
+    hecho: 'Diseñado y desarrollado en Salta.',
     arriba: 'Volver arriba',
   },
 }
@@ -100,72 +101,72 @@ const en: typeof es = {
     secciones: 'Sections',
     trabajos: 'Work',
     sobre: 'About',
-    servicios: 'What I build',
-    cv: 'Get my CV',
-    hablemos: 'Message me',
+    servicios: 'Services',
+    cv: 'Download CV',
+    hablemos: 'Contact',
     idioma: 'Language',
   },
   hero: {
     hola: "Hi, I'm Thiago.",
-    titulo: 'I build sites that book, charge and follow up on their own.',
+    titulo: 'I design and build websites that work for your business.',
     intro:
-      "I'm a developer in Salta, Argentina, working on my own as TM Soluciones Digitales. You run your business; the site books the slot, collects the deposit and emails you. My job is making sure it doesn't break.",
-    verTrabajos: 'See the work',
+      "I'm a full stack developer based in Salta, working with TM Soluciones Digitales. I build fast, clean, easy-to-use websites with bookings, payments and admin panels so you can run everything on your own.",
+    verTrabajos: 'View projects',
     foto: 'Thiago Vazquez',
     base: 'Based in',
-    hora: 'Time here',
-    estudio: 'Working as',
-    redes: 'Find me on',
-    escena: 'A 3D laptop and phone showing my sites. Tap the screen to see the next one.',
+    hora: 'Local time',
+    estudio: 'Working with',
+    redes: 'Social',
+    escena: 'A 3D laptop and phone showing my projects. Tap the screen to see the next one.',
   },
   trabajos: {
     label: 'Work',
-    titulo: 'Sites already out in the wild.',
-    sub: 'Real clients, sites running today. Drag them or use the arrows: the one in the middle tells you what I solved.',
+    titulo: 'Projects in production.',
+    sub: 'Websites for real clients, live today. Swipe or use the arrows to browse them: the project in the center shows what I solved.',
     resolvi: 'What I solved',
-    anterior: 'Previous site',
-    siguiente: 'Next site',
-    arrastrar: 'Drag',
-    carrusel: 'Work carousel',
+    anterior: 'Previous project',
+    siguiente: 'Next project',
+    arrastrar: 'Swipe',
+    carrusel: 'Project carousel',
     de: 'of',
-    hizo: 'What it does',
-    con: 'Built with',
-    verSitio: 'Open the site',
+    hizo: 'Features',
+    con: 'Technologies',
+    verSitio: 'Visit the site',
     abrir: 'See the case',
   },
   sobre: {
     label: 'About',
-    titulo: 'From Salta, a developer, and a bit obsessive about the details.',
+    titulo: 'Full stack developer in Salta, focused on every detail.',
     parrafos: [
-      'I have a university degree in Programming and work on my own as TM Soluciones Digitales. Before that I built software at Campy, an AI platform for running remote sites.',
-      'I talk directly to whoever owns the business. I learn how they work, build something they can use from day one, then we fine-tune it together. No middlemen, no endless slide decks.',
+      'I hold a university degree in Programming and work with TM Soluciones Digitales. Before that, I developed software at Campy, an AI platform for operating remote sites.',
+      'I work directly with each client. First I learn how their business runs, then I build a solution they can use from day one, and we keep improving it together.',
     ],
-    recorrido: 'Where I have been',
+    recorrido: 'Experience',
     etapas: [
-      { cuando: 'Before', donde: 'Campy', que: 'Software for an AI platform that runs remote sites.' },
-      { cuando: 'Now', donde: 'TM Soluciones Digitales', que: 'My own thing: sites and systems for businesses in Salta and across Argentina.' },
+      { cuando: 'Before', donde: 'Campy', que: 'Software development for an AI platform that operates remote sites.' },
+      { cuando: 'Now', donde: 'TM Soluciones Digitales', que: 'Websites and custom systems for businesses in Salta and across Argentina.' },
     ],
-    stack: 'What I work with',
-    grupos: ['What you see', "What you don't", 'Payments and deploy'],
+    stack: 'Technologies',
+    grupos: ['Frontend', 'Backend', 'Payments and deployment'],
   },
   servicios: {
-    label: 'What I build',
-    titulo: 'What I can build for you.',
+    label: 'Services',
+    titulo: 'How I can help.',
     lista: [
-      { t: 'Your website, done right', d: 'Fast, tidy on a phone and set up so people find you on Google. No bloated templates.' },
-      { t: 'Bookings and payments', d: 'Bookings with a Mercado Pago deposit that confirm themselves. You hear about it once it is paid.' },
-      { t: 'Your own panel', d: "Log in and update news, photos or inquiries without waiting on me. Truth is, I'd rather you didn't need me for that." },
-      { t: 'Custom systems', d: 'APIs, databases and automations for the stuff you still do by hand in a spreadsheet.' },
+      { t: 'Web development', d: 'Fast, mobile-friendly websites optimized to show up on Google. Custom code, no heavy templates.' },
+      { t: 'Online bookings and payments', d: 'Appointments and bookings with a Mercado Pago deposit, confirmed automatically once the payment clears.' },
+      { t: 'Admin panels', d: 'Your own login to post news, photos and inquiries, and manage your site without relying on anyone else.' },
+      { t: 'Custom systems', d: 'APIs, databases and automations that replace manual tasks and spreadsheets.' },
     ],
   },
   contacto: {
     label: 'Contact',
-    titulo: "Got a project? Let's get it running.",
-    sub: "Tell me what you do and what's eating your time. I'll reply with a concrete proposal, no runaround. I work with people in Salta and all over Argentina.",
+    titulo: "Have a project? Let's talk.",
+    sub: "Tell me about your business and what you need to solve. I'll reply with a concrete, tailored proposal. I work with clients in Salta and across Argentina.",
     whatsapp: 'Message me on WhatsApp',
     mail: 'Or by email',
     mensaje: "Hi Thiago, I saw your portfolio and I'd like to ask about a project.",
-    hecho: 'Handmade in Salta.',
+    hecho: 'Designed and built in Salta.',
     arriba: 'Back to top',
   },
 }
@@ -209,21 +210,21 @@ export const PROYECTOS: Proyecto[] = [
     es: {
       tipo: 'Club de fútbol · sitio oficial y panel',
       resumen:
-        'El sitio oficial del club. Fixture, tabla y resultados del Federal A se cargan solos; la prensa del club sube noticias y fotos sin pedirme nada.',
+        'El sitio oficial del club. El fixture, la tabla y los resultados del Federal A se actualizan automáticamente, y el área de prensa publica noticias y fotos de forma autónoma.',
       puntos: [
         'Una Edge Function de Supabase trae partidos y posiciones desde Promiedos.',
-        'Panel con roles: admin y prensa, cada uno ve lo suyo.',
-        'Formulario propio con antispam: guarda la consulta y avisa por mail.',
+        'Panel con roles de administración y prensa, cada uno con sus permisos.',
+        'Formulario propio con antispam: guarda cada consulta y envía un aviso por correo.',
       ],
     },
     en: {
       tipo: 'Football club · official site and panel',
       resumen:
-        "The club's official site. Federal A fixtures, standings and results load on their own; the club's press team posts news and photos without asking me.",
+        "The club's official site. Federal A fixtures, standings and results update automatically, and the press team publishes news and photos independently.",
       puntos: [
         'A Supabase Edge Function pulls matches and standings from Promiedos.',
-        'Role-based panel: admin and press, each sees what they need.',
-        'Custom form with anti-spam: stores the inquiry and sends an email.',
+        'Role-based panel for admin and press, each with its own permissions.',
+        'Custom form with anti-spam: stores each inquiry and sends an email notification.',
       ],
     },
   },
@@ -238,7 +239,7 @@ export const PROYECTOS: Proyecto[] = [
     es: {
       tipo: 'Agencia de turismo · reservas y panel',
       resumen:
-        'Excursiones por Salta y Jujuy que se reservan desde el sitio: el cliente elige excursión y fecha, paga con Mercado Pago o sigue por WhatsApp. La agencia maneja cupos, precios y reservas desde su panel.',
+        'Excursiones por Salta y Jujuy que se reservan desde el sitio: el cliente elige excursión y fecha, y paga con Mercado Pago o continúa por WhatsApp. La agencia gestiona cupos, precios y reservas desde su panel.',
       puntos: [
         'Reservas guardadas en Supabase, con pago por Mercado Pago o aviso por WhatsApp.',
         'Panel con calendario de fechas sin cupo, aumentos de precio y estadísticas en Excel y PDF.',
@@ -248,7 +249,7 @@ export const PROYECTOS: Proyecto[] = [
     en: {
       tipo: 'Travel agency · bookings and panel',
       resumen:
-        'Tours across Salta and Jujuy booked straight from the site: the client picks a tour and a date, then pays with Mercado Pago or carries on over WhatsApp. The agency handles availability, prices and bookings from its panel.',
+        'Tours across Salta and Jujuy booked directly from the site: the client chooses a tour and a date, then pays with Mercado Pago or continues over WhatsApp. The agency manages availability, prices and bookings from its panel.',
       puntos: [
         'Bookings stored in Supabase, paid through Mercado Pago or sent over WhatsApp.',
         'Panel with a calendar for sold-out dates, price increases and stats exported to Excel and PDF.',
@@ -268,7 +269,7 @@ export const PROYECTOS: Proyecto[] = [
     es: {
       tipo: 'Estudio jurídico · sitio y backoffice',
       resumen:
-        'Un estudio penal de Salta que aparece cuando lo buscan en Google y se entera en el momento cuando le escriben. Las novedades las publica el estudio desde su panel.',
+        'Sitio para un estudio penal de Salta, optimizado para aparecer en Google y recibir cada consulta al instante. El estudio publica sus novedades desde su propio panel.',
       puntos: [
         'Cada consulta queda guardada en la base y llega por mail al instante.',
         'Backoffice con login: novedades con imágenes y bandeja de consultas.',
@@ -278,7 +279,7 @@ export const PROYECTOS: Proyecto[] = [
     en: {
       tipo: 'Law firm · website and back office',
       resumen:
-        'A criminal law firm in Salta that shows up when people search for it and hears about every inquiry the moment it arrives. The firm posts its own news from its panel.',
+        'Website for a criminal law firm in Salta, optimized to show up on Google and receive every inquiry instantly. The firm publishes its news from its own panel.',
       puntos: [
         'Every inquiry is stored in the database and emailed right away.',
         'Back office with login: news with images and an inquiry inbox.',
@@ -296,9 +297,9 @@ export const PROYECTOS: Proyecto[] = [
     logo: '/proyectos/donvaldez-logo.png',
     url: 'https://don-valdez.vercel.app',
     es: {
-      tipo: 'Barbería · turnero con seña',
+      tipo: 'Barbería · turnos online con seña',
       resumen:
-        'El turno se saca solo: el cliente elige servicio y horario, paga la seña con Mercado Pago y queda confirmado. Menos mensajes de "¿tenés lugar mañana?".',
+        'Turnos online sin intermediarios: el cliente elige servicio y horario, paga la seña con Mercado Pago y la reserva queda confirmada. Menos consultas por mensaje para coordinar horarios.',
       puntos: [
         'Disponibilidad por horario y por servicio.',
         'Seña con Mercado Pago Checkout Pro, confirmada por webhook.',
@@ -308,7 +309,7 @@ export const PROYECTOS: Proyecto[] = [
     en: {
       tipo: 'Barbershop · bookings with a deposit',
       resumen:
-        'Bookings run themselves: the client picks a service and a time, pays the deposit with Mercado Pago and the slot is confirmed. Fewer "got anything tomorrow?" messages.',
+        'Online booking without back-and-forth: the client chooses a service and a time, pays the deposit with Mercado Pago and the booking is confirmed. Fewer messages to coordinate schedules.',
       puntos: [
         'Availability by time slot and by service.',
         'Deposit through Mercado Pago Checkout Pro, confirmed by webhook.',
@@ -328,7 +329,7 @@ export const PROYECTOS: Proyecto[] = [
     es: {
       tipo: 'Colectivo musical · plataforma y API',
       resumen:
-        'Una plataforma para productores y artistas de la escena urbana: producción, beats, mezcla y mastering. Acá el backend es todo mío.',
+        'Una plataforma para productores y artistas de la escena urbana: producción, beats, mezcla y mastering. Desarrollé el backend completo.',
       puntos: [
         'Frontend en Next.js con componentes shadcn/ui.',
         'API propia en Fastify y Prisma, con Mercado Pago y Spotify.',
@@ -338,7 +339,7 @@ export const PROYECTOS: Proyecto[] = [
     en: {
       tipo: 'Music collective · platform and API',
       resumen:
-        'A platform for producers and artists from the urban music scene: production, beats, mixing and mastering. Here the whole backend is mine.',
+        'A platform for producers and artists from the urban music scene: production, beats, mixing and mastering. I developed the entire backend.',
       puntos: [
         'Next.js frontend with shadcn/ui components.',
         'Custom Fastify and Prisma API, with Mercado Pago and Spotify.',
